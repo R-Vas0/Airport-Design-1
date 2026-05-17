@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chapters</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav>
+    <button id="lang-toggle" onclick="toggleLang()">DE</button>
+  </nav>
+
+  <main class="menu">
+    <h1 id="menu-title">Chapters</h1>
+
+    <a href="chapter-sl.html" class="chapter-card">
+        <h2 id="ch1-title">SL Runway Systems</h2>
+        <p id="ch1-desc">Runway design, layout, and airport infrastructure</p>
+    </a>
+
+    <a href="chapter-modelling.html" class="chapter-card">
+        <h2 id="ch2-title">Fundamentals of Modelling</h2>
+        <p id="ch2-desc">System dynamics, process diagrams, and modelling basics</p>
+    </a>
+
+  </main>
+    <div class="companion-wrapper">
+  <div class="speech-bubble always-show" id="vivo-text">Pick a chapter to get started. Each one has explanations and exercises.</div>
+  <img src="images/Vivo_questioning.png" class="companion" id="companion" />
+    </div>
+  <script src="app.js"></script>
+</body>
+</html>

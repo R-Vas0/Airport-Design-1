@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SL Runway Systems</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Chapter-specific styles ── */
+    .chapter-hero {
+      min-height: 60vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 40px 60px;
+      background: radial-gradient(ellipse at 60% 40%, #1a2a3a 0%, #000 70%);
+      position: relative;
+      overflow: hidden;
+    }
+    .chapter-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .chapter-hero .back-btn {
+      position: absolute;
+      top: 24px;
+      left: 40px;
+      color: #a1a1a6;
+      text-decoration: none;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+    .chapter-hero .back-btn:hover { color: #fff; }
+    .chapter-hero .back-btn::before { content: '←'; }
+    .chapter-tag {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #0a84ff;
+      margin-bottom: 16px;
+    }
+    .chapter-hero h1 {
+      font-size: clamp(36px, 6vw, 72px);
+      font-weight: 700;
+      letter-spacing: -2px;
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+    .chapter-hero p {
+      font-size: 18px;
+      color: #a1a1a6;
+      max-width: 560px;
+    }
+
+    /* ── Section layout ── */
+    .chapter-content {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 40px 120px;
+    }
+    .section-block {
+      margin-top: 80px;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .section-block.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #0a84ff;
+      margin-bottom: 10px;
+    }
+    .section-block h2 {
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 700;
+      letter-spacing: -1px;
+      margin-bottom: 20px;
+    }
+    .section-block p, .section-block li {
+      font-size: 17px;
+      line-height: 1.7;
+      color: #d1d1d6;
+    }
+    .section-block ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .section-block ul li {
+      padding: 8px 0 8px 22px;
+      position: relative;
+      border-bottom: 1px solid #1c1c1e;
+    }
+    .section-block ul li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: #0a84ff;
+    }
+    .cite {
+      display: inline-block;
+      font-size: 11px;
+      color: #636366;
+      margin-top: 10px;
+      font-style: italic;
+    }
+
+    /* ── Card grid ── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .info-card {
+      background: #1c1c1e;
+      border-radius: 16px;
+      padding: 24px;
+      border: 1px solid #2c2c2e;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .info-card:hover {
+      border-color: #0a84ff;
+      transform: translateY(-2px);
+    }
+    .info-card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    .info-card p {
+      font-size: 14px;
+      color: #a1a1a6;
+      line-height: 1.6;
+    }
+    .info-card .badge {
+      display: inline-block;
+      background: #0a84ff22;
+      color: #0a84ff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    /* ── ARC Table ── */
+    .arc-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 24px;
+      font-size: 15px;
+    }
+    .arc-table th {
+      background: #1c1c1e;
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 600;
+      color: #fff;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+    }
+    .arc-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #1c1c1e;
+      color: #d1d1d6;
+    }
+    .arc-table tr:hover td { background: #1c1c1e55; }
+    .arc-table .highlight td { background: #0a84ff11; }
+
+    /* ── Separation slider ── */
+    .interactive-box {
+      background: #1c1c1e;
+      border-radius: 20px;
+      padding: 32px;
+      margin-top: 24px;
+      border: 1px solid #2c2c2e;
+    }
+    .interactive-box h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .interactive-box .sub {
+      font-size: 14px;
+      color: #636366;
+      margin-bottom: 24px;
+    }
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .slider-row label {
+      font-size: 13px;
+      color: #a1a1a6;
+      min-width: 130px;
+    }
+    .slider-row input[type=range] {
+      flex: 1;
+      accent-color: #0a84ff;
+    }
+    .slider-row .val {
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      min-width: 60px;
+      text-align: right;
+    }
+    .sep-result {
+      background: #000;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-top: 4px;
+    }
+    .sep-result .result-label {
+      font-size: 12px;
+      color: #636366;
+      margin-bottom: 4px;
+    }
+    .sep-result .result-mode {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0a84ff;
+      margin-bottom: 4px;
+    }
+    .sep-result .result-desc {
+      font-size: 14px;
+      color: #a1a1a6;
+    }
+    .sep-result .result-bar {
+      height: 6px;
+      border-radius: 3px;
+      margin-top: 12px;
+      transition: width 0.4s, background 0.4s;
+    }
+
+    /* ── Runway length calculator ── */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .calc-input {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .calc-input label {
+      font-size: 12px;
+      color: #636366;
+      letter-spacing: 0.5px;
+    }
+    .calc-input input {
+      background: #000;
+      border: 1px solid #3a3a3c;
+      border-radius: 10px;
+      padding: 10px 14px;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .calc-input input:focus { border-color: #0a84ff; }
+    .calc-result-box {
+      background: #000;
+      border-radius: 12px;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .calc-result-box .label { font-size: 14px; color: #636366; }
+    .calc-result-box .value { font-size: 28px; font-weight: 700; color: #30d158; }
+
+    /* ── PAPI indicator ── */
+    .papi-widget {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      margin-top: 24px;
+    }
+    .papi-lights {
+      display: flex;
+      gap: 12px;
+    }
+    .papi-light {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 3px solid #2c2c2e;
+      transition: background 0.4s, box-shadow 0.4s;
+    }
+    .papi-light.white {
+      background: #fff;
+      box-shadow: 0 0 20px #ffffff88;
+    }
+    .papi-light.red {
+      background: #ff3b30;
+      box-shadow: 0 0 20px #ff3b3088;
+    }
+    .papi-label {
+      font-size: 16px;
+      color: #a1a1a6;
+      text-align: center;
+    }
+    .papi-label strong { color: #fff; }
+    .papi-slider { width: 100%; max-width: 300px; accent-color: #0a84ff; }
+
+    /* ── Separation table ── */
+    .sep-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 24px;
+      font-size: 14px;
+    }
+    .sep-table th {
+      background: #1c1c1e;
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .sep-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #1c1c1e;
+      color: #d1d1d6;
+    }
+    .sep-table tr:nth-child(even) td { background: #1c1c1e44; }
+    .sep-table .op-independent td { color: #30d158; }
+    .sep-table .op-dependent td { color: #ff9f0a; }
+    .sep-table .op-none td { color: #ff3b30; }
+
+    /* ── CAT table ── */
+    .cat-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .cat-card {
+      background: #1c1c1e;
+      border-radius: 14px;
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 16px;
+      align-items: start;
+      border: 1px solid #2c2c2e;
+    }
+    .cat-badge {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0a84ff;
+    }
+    .cat-desc { font-size: 14px; color: #d1d1d6; line-height: 1.6; }
+
+    /* ── Divider ── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, #3a3a3c, transparent);
+      margin: 60px 0 0;
+    }
+
+    /* ── TOC sidebar feel ── */
+    .toc {
+      position: sticky;
+      top: 80px;
+      background: #1c1c1e;
+      border-radius: 16px;
+      padding: 20px;
+      font-size: 13px;
+      margin-top: 80px;
+    }
+
+    /* ── Crosswind table ── */
+    .crosswind-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 24px;
+    }
+    .crosswind-table th {
+      background: #1c1c1e;
+      padding: 12px 16px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .crosswind-table td {
+      padding: 14px 16px;
+      text-align: center;
+      border-bottom: 1px solid #1c1c1e;
+      color: #d1d1d6;
+    }
+    .crosswind-table tr:nth-child(1) td { color: #ff3b30; }
+    .crosswind-table tr:nth-child(2) td { color: #ff9f0a; }
+    .crosswind-table tr:nth-child(3) td { color: #30d158; }
+
+    /* ── Config selector ── */
+    .cfg-btn {
+      background: #1c1c1e;
+      border: 1px solid #3a3a3c;
+      color: #a1a1a6;
+      padding: 10px 22px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .cfg-btn:hover { border-color: #0a84ff; color: #fff; }
+    .cfg-btn.cfg-active { background: #0a84ff; border-color: #0a84ff; color: #fff; }
+    .cfg-panel {
+      display: flex;
+      gap: 24px;
+      margin-top: 20px;
+      background: #1c1c1e;
+      border-radius: 20px;
+      padding: 24px;
+      border: 1px solid #2c2c2e;
+      align-items: center;
+      min-height: 180px;
+    }
+    .cfg-diagram {
+      flex: 0 0 260px;
+      background: #000;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 140px;
+      overflow: hidden;
+    }
+    .cfg-diagram svg { width: 100%; display: block; }
+    .cfg-info { flex: 1; }
+    .cfg-type-name { font-size: 20px; font-weight: 600; margin-bottom: 10px; color: #fff; }
+    .cfg-type-desc { font-size: 14px; color: #a1a1a6; line-height: 1.7; }
+
+    /* ── Ops diagram ── */
+    .ops-diagram-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 24px;
+    }
+    .ops-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: #1c1c1e;
+      border-radius: 16px;
+      padding: 20px 24px;
+      border: 1px solid #2c2c2e;
+    }
+    .ops-label-col { flex: 0 0 200px; }
+    .ops-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .ops-tag-land { background: #30d15822; color: #30d158; }
+    .ops-tag-takeoff { background: #ff9f0a22; color: #ff9f0a; }
+    .ops-tag-mixed { background: #0a84ff22; color: #0a84ff; }
+    .ops-desc { font-size: 13px; color: #636366; line-height: 1.5; margin: 0; }
+    .ops-vis { flex: 1; }
+    .ops-vis svg { width: 100%; overflow: visible; }
+
+    /* Vivo */
+    .companion-wrapper {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      z-index: 100;
+    }
+    .speech-bubble {
+      position: absolute;
+      bottom: 90px;
+      right: 0;
+      background: #1c1c1e;
+      border: 1px solid #3a3a3c;
+      color: #f5f5f7;
+      padding: 12px 16px;
+      border-radius: 16px;
+      border-bottom-right-radius: 4px;
+      font-size: 13px;
+      width: 210px;
+      text-align: center;
+      line-height: 1.4;
+      opacity: 0;
+      transform: translateY(5px);
+      transition: all 0.3s ease;
+      pointer-events: none;
+    }
+    .companion-wrapper:hover .speech-bubble {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <button id="lang-toggle" onclick="toggleLang()">DE</button>
+</nav>
+
+<!-- Hero -->
+<div class="chapter-hero">
+  <a href="menu.html" class="back-btn" id="back-link">Chapters</a>
+  <div class="chapter-tag" id="hero-tag">Chapter 1</div>
+  <h1 id="hero-title">Runway Systems</h1>
+  <p id="hero-sub">Configurations, capacities, dimensioning, orientation, airspace & lighting</p>
+</div>
+
+<div class="chapter-content">
+
+  <!-- 1. ARC -->
+  <div class="section-block" id="block-arc">
+    <div class="section-label" id="label-arc">Classification</div>
+    <h2 id="title-arc">Aerodrome Reference Code</h2>
+    <p id="desc-arc">Every airport is classified according to ICAO Annex 14 using the Aerodrome Reference Code (ARC) — a two-element code that defines design requirements based on the critical aircraft the airport serves.</p>
+    <br>
+    <table class="arc-table">
+      <thead>
+        <tr>
+          <th id="th-codenr">Code Number</th>
+          <th id="th-reflength">Reference Field Length</th>
+          <th id="th-codeletter">Code Letter</th>
+          <th id="th-wingspan">Wing Span</th>
+          <th id="th-wheelspan">Outer Main Gear Wheel Span</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td id="arc1">&lt; 800 m</td><td>A</td><td>&lt; 15 m</td><td>&lt; 4.5 m</td></tr>
+        <tr><td>2</td><td id="arc2">800 – 1 200 m</td><td>B</td><td>15 – 24 m</td><td>4.5 – 6 m</td></tr>
+        <tr><td>3</td><td id="arc3">1 200 – 1 800 m</td><td>C</td><td>24 – 36 m</td><td>6 – 9 m</td></tr>
+        <tr class="highlight"><td>4</td><td id="arc4">≥ 1 800 m</td><td>D</td><td>36 – 52 m</td><td>9 – 14 m</td></tr>
+        <tr><td>—</td><td>—</td><td>E</td><td>52 – 65 m</td><td>9 – 14 m</td></tr>
+        <tr><td>—</td><td>—</td><td>F</td><td>65 – 80 m</td><td>14 – 16 m</td></tr>
+      </tbody>
+    </table>
+    <span class="cite" id="cite-arc">Source: Slide 4 — ICAO ANNEX 14, Vorlesung PuAFI SoSe 2026</span>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 2. Configuration criteria -->
+  <div class="section-block" id="block-criteria">
+    <div class="section-label" id="label-criteria">Design Factors</div>
+    <h2 id="title-criteria">Configuration Criteria</h2>
+    <p id="desc-criteria">Runway system configurations are determined by several interacting factors:</p>
+    <ul id="list-criteria">
+      <li id="crit1">Traffic volume → Coordination threshold (Koordinationseckwert)</li>
+      <li id="crit2">Wind direction and strength</li>
+      <li id="crit3">Aircraft mix (fleet composition)</li>
+      <li id="crit4">Obstacle clearance requirements</li>
+      <li id="crit5">Land availability</li>
+      <li id="crit6">Functional / economic criteria (short taxiing distances)</li>
+      <li id="crit7">External factors (settlements, environmental protection)</li>
+      <li id="crit8">Integration into existing airspace structure</li>
+    </ul>
+    <span class="cite" id="cite-criteria">Source: Slide 5 — Vorlesung PuAFI, Start-Landebahnsystem, SoSe 2026</span>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 3. Basic configurations -->
+  <div class="section-block" id="block-config">
+    <div class="section-label" id="label-config">Layout Types</div>
+    <h2 id="title-config">Basic Configurations</h2>
+    <p id="desc-config">All runway system configurations are based on four fundamental types. Click a type to see the diagram:</p>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 0;">
+      <button class="cfg-btn cfg-active" onclick="setConfig('single')" id="cfg-btn-single"><span id="badge-single">Single</span></button>
+      <button class="cfg-btn" onclick="setConfig('parallel')" id="cfg-btn-parallel"><span id="badge-parallel">Parallel</span></button>
+      <button class="cfg-btn" onclick="setConfig('intersect')" id="cfg-btn-intersect"><span id="badge-intersect">Intersecting</span></button>
+      <button class="cfg-btn" onclick="setConfig('openv')" id="cfg-btn-openv"><span id="badge-openv">Open-V</span></button>
+    </div>
+
+    <div class="cfg-panel">
+      <div class="cfg-diagram" id="cfg-diagram"></div>
+      <div class="cfg-info">
+        <h3 class="cfg-type-name" id="cfg-type-name">Single Runway</h3>
+        <p class="cfg-type-desc" id="cfg-type-desc">One runway — the simplest configuration. Aircraft land and take off in the same or opposite direction. Capacity: ~180–230k movements/year.</p>
+        <span hidden id="card-single-title">Single Runway</span>
+        <span hidden id="card-single-desc">One runway — simplest config. Capacity ~180–230k/year.</span>
+        <span hidden id="card-parallel-title">Parallel Runways</span>
+        <span hidden id="card-parallel-desc">Two or more runways side by side.</span>
+        <span hidden id="card-intersect-title">Intersecting Runways</span>
+        <span hidden id="card-intersect-desc">Two runways crossing at an angle.</span>
+        <span hidden id="card-openv-title">Open-V Runways</span>
+        <span hidden id="card-openv-desc">V-shaped diverging runways.</span>
+      </div>
+    </div>
+    <span class="cite" id="cite-config">Source: Slides 7, 15–16 — Horonjeff & McKelvey, 1994 / Mensen</span>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 4. Operating directions -->
+  <div class="section-block" id="block-ops">
+    <div class="section-label" id="label-ops">Operations</div>
+    <h2 id="title-ops">Operating Directions</h2>
+    <p id="desc-ops">A runway can be operated in three modes:</p>
+
+    <div class="ops-diagram-wrap">
+      <!-- Landings Only -->
+      <div class="ops-row">
+        <div class="ops-label-col">
+          <span class="ops-tag ops-tag-land" id="ops-land-title">Landings Only</span>
+          <p class="ops-desc" id="ops-land-desc">Aircraft approach from outside and touch down. The runway is exclusive to arrivals.</p>
+        </div>
+        <div class="ops-vis">
+          <svg viewBox="0 0 320 60" xmlns="http://www.w3.org/2000/svg">
+            <!-- runway -->
+            <rect x="80" y="22" width="160" height="16" rx="3" fill="#2c2c2e" stroke="#3a3a3c" stroke-width="1"/>
+            <line x1="160" y1="22" x2="160" y2="38" stroke="#636366" stroke-width="1" stroke-dasharray="4,3"/>
+            <!-- landing arrow (right → left, green) -->
+            <line x1="290" y1="30" x2="250" y2="30" stroke="#30d158" stroke-width="2.5" marker-end="url(#arr-green)"/>
+            <text x="300" y="34" font-size="10" fill="#30d158" font-family="monospace">✈</text>
+            <!-- threshold marker -->
+            <line x1="240" y1="18" x2="240" y2="42" stroke="#30d158" stroke-width="1.5" stroke-dasharray="3,2"/>
+            <text x="243" y="16" font-size="9" fill="#636366">THR</text>
+            <defs>
+              <marker id="arr-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L8,3 z" fill="#30d158"/>
+              </marker>
+              <marker id="arr-orange" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L8,3 z" fill="#ff9f0a"/>
+              </marker>
+              <marker id="arr-orange-l" markerWidth="8" markerHeight="8" refX="2" refY="3" orient="auto">
+                <path d="M8,0 L8,6 L0,3 z" fill="#ff9f0a"/>
+              </marker>
+              <marker id="arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L8,3 z" fill="#0a84ff"/>
+              </marker>
+              <marker id="arr-blue-l" markerWidth="8" markerHeight="8" refX="2" refY="3" orient="auto">
+                <path d="M8,0 L8,6 L0,3 z" fill="#0a84ff"/>
+              </marker>
+            </defs>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Takeoffs Only -->
+      <div class="ops-row">
+        <div class="ops-label-col">
+          <span class="ops-tag ops-tag-takeoff" id="ops-takeoff-title">Takeoffs Only</span>
+          <p class="ops-desc" id="ops-takeoff-desc">Aircraft accelerate and lift off. The runway is used exclusively for departures.</p>
+        </div>
+        <div class="ops-vis">
+          <svg viewBox="0 0 320 60" xmlns="http://www.w3.org/2000/svg">
+            <rect x="80" y="22" width="160" height="16" rx="3" fill="#2c2c2e" stroke="#3a3a3c" stroke-width="1"/>
+            <line x1="160" y1="22" x2="160" y2="38" stroke="#636366" stroke-width="1" stroke-dasharray="4,3"/>
+            <!-- takeoff arrow (left → right, orange) -->
+            <line x1="30" y1="30" x2="70" y2="30" stroke="#ff9f0a" stroke-width="2.5" marker-end="url(#arr-orange)"/>
+            <text x="10" y="34" font-size="10" fill="#ff9f0a" font-family="monospace">✈</text>
+            <line x1="250" y1="30" x2="290" y2="30" stroke="#ff9f0a" stroke-width="2.5" stroke-dasharray="5,3" marker-end="url(#arr-orange)"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Mixed -->
+      <div class="ops-row">
+        <div class="ops-label-col">
+          <span class="ops-tag ops-tag-mixed" id="ops-mixed-title">Mixed Operations</span>
+          <p class="ops-desc" id="ops-mixed-desc">Both arrivals and departures share the runway — the most common setup at smaller airports.</p>
+        </div>
+        <div class="ops-vis">
+          <svg viewBox="0 0 320 60" xmlns="http://www.w3.org/2000/svg">
+            <rect x="80" y="22" width="160" height="16" rx="3" fill="#2c2c2e" stroke="#3a3a3c" stroke-width="1"/>
+            <line x1="160" y1="22" x2="160" y2="38" stroke="#636366" stroke-width="1" stroke-dasharray="4,3"/>
+            <!-- landing -->
+            <line x1="290" y1="24" x2="255" y2="24" stroke="#30d158" stroke-width="2.5" marker-end="url(#arr-green)"/>
+            <text x="298" y="27" font-size="9" fill="#30d158" font-family="monospace">✈</text>
+            <!-- takeoff -->
+            <line x1="32" y1="36" x2="68" y2="36" stroke="#ff9f0a" stroke-width="2.5" marker-end="url(#arr-orange)"/>
+            <text x="12" y="40" font-size="9" fill="#ff9f0a" font-family="monospace">✈</text>
+            <line x1="250" y1="36" x2="285" y2="36" stroke="#ff9f0a" stroke-width="2.5" stroke-dasharray="5,3" marker-end="url(#arr-orange)"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:16px;margin-top:12px;font-size:12px;color:#636366;">
+      <span><span style="color:#30d158">■</span> <span id="ops-legend-land">Landing</span></span>
+      <span><span style="color:#ff9f0a">■</span> <span id="ops-legend-takeoff">Takeoff</span></span>
+      <span style="font-style:italic;" id="ops-legend-dashed">Dashed = airborne</span>
+    </div>
+    <span class="cite" id="cite-ops">Source: Slide 8 — Horonjeff & McKelvey, 1994</span>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 5. Separation interactive -->
+  <div class="section-block" id="block-sep">
+    <div class="section-label" id="label-sep">Interactive</div>
+    <h2 id="title-sep">Parallel Runway Separation</h2>
+    <p id="desc-sep">The minimum separation between parallel runway centrelines determines what operations are permitted. Adjust the slider to explore the ICAO thresholds.</p>
+
+    <div class="interactive-box">
+      <h3 id="sep-widget-title">Centreline Separation Explorer</h3>
+      <p class="sub" id="sep-widget-sub">Source: Slide 10 — ICAO Annex 14, Section 3.1.12, 2020</p>
+      <div class="slider-row">
+        <label id="sep-slider-label">Separation</label>
+        <input type="range" id="sep-slider" min="400" max="1800" value="760" step="10" oninput="updateSep()">
+        <span class="val" id="sep-val">760 m</span>
+      </div>
+
+      <!-- Live runway diagram -->
+      <div style="margin: 16px 0; background:#000; border-radius:12px; padding:16px; overflow:hidden;">
+        <svg id="sep-svg" viewBox="0 0 560 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+          <!-- Runway 1 — fixed at y=30 -->
+          <rect x="60" y="30" width="440" height="22" rx="3" fill="#2c2c2e" stroke="#3a3a3c" stroke-width="1"/>
+          <line x1="280" y1="30" x2="280" y2="52" stroke="#636366" stroke-width="1" stroke-dasharray="5,4"/>
+          <text x="62" y="47" font-size="10" fill="#636366" font-family="monospace">RWY 1</text>
+          <!-- Landing arrow on RWY1 -->
+          <line id="sep-ac1" x1="510" y1="41" x2="462" y2="41" stroke="#30d158" stroke-width="2" marker-end="url(#arr-green2)"/>
+
+          <!-- Runway 2 group — moves vertically. Default offset = 108-30 = 78px from RWY1 top -->
+          <g id="rwy2-group" transform="translate(0, 78)">
+            <rect x="60" y="30" width="440" height="22" rx="3" fill="#2c2c2e" stroke="#3a3a3c" stroke-width="1"/>
+            <line x1="280" y1="30" x2="280" y2="52" stroke="#636366" stroke-width="1" stroke-dasharray="5,4"/>
+            <text x="62" y="47" font-size="10" fill="#636366" font-family="monospace">RWY 2</text>
+            <!-- Takeoff arrow on RWY2 -->
+            <line x1="100" y1="41" x2="148" y2="41" stroke="#ff9f0a" stroke-width="2" marker-end="url(#arr-orange2)"/>
+          </g>
+
+          <!-- Centreline dimension arrow — x1 fixed at 28, y2 updates via JS -->
+          <line id="sep-arrow-line" x1="28" y1="41" x2="28" y2="149" stroke="#0a84ff" stroke-width="1.5" marker-end="url(#sep-arr-up)" marker-start="url(#sep-arr-down)"/>
+          <text id="sep-dim-text" x="32" y="100" font-size="11" fill="#0a84ff" font-family="monospace">760 m</text>
+
+          <!-- Mode badge — midpoint y updates via JS -->
+          <rect id="sep-mode-bg" x="160" y="76" width="240" height="26" rx="6" fill="#ff3b3022"/>
+          <text id="sep-mode-svg" x="280" y="93" font-size="12" font-weight="600" fill="#ff3b30" text-anchor="middle" font-family="-apple-system,sans-serif">Single runway mode</text>
+
+          <defs>
+            <marker id="sep-arr-up" markerWidth="6" markerHeight="6" refX="3" refY="5" orient="auto">
+              <path d="M0,5 L3,0 L6,5" fill="none" stroke="#0a84ff" stroke-width="1.5"/>
+            </marker>
+            <marker id="sep-arr-down" markerWidth="6" markerHeight="6" refX="3" refY="1" orient="auto">
+              <path d="M0,1 L3,6 L6,1" fill="none" stroke="#0a84ff" stroke-width="1.5"/>
+            </marker>
+            <marker id="arr-green2" markerWidth="8" markerHeight="8" refX="8" refY="3" orient="auto">
+              <path d="M8,0 L8,6 L0,3 z" fill="#30d158"/>
+            </marker>
+            <marker id="arr-orange2" markerWidth="8" markerHeight="8" refX="0" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L8,3 z" fill="#ff9f0a"/>
+            </marker>
+          </defs>
+        </svg>
+      </div>
+
+      <div class="sep-result" id="sep-result">
+        <div class="result-label" id="sep-result-label">Operation mode</div>
+        <div class="result-mode" id="sep-result-mode">—</div>
+        <div class="result-desc" id="sep-result-desc">—</div>
+        <div class="result-bar" id="sep-result-bar"></div>
+      </div>
+    </div>
+
+    <table class="sep-table" style="margin-top: 32px;">
+      <thead>
+        <tr>
+          <th id="th-separation">Centreline Separation</th>
+          <th id="th-permitted">Permitted Operations (IMC)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="op-none">
+          <td>&lt; 760 m</td>
+          <td id="sep-row1">No simultaneous arrivals/departures — treated as single runway</td>
+        </tr>
+        <tr class="op-dependent">
+          <td>760 – 915 m</td>
+          <td id="sep-row2">Independent departures (≥15° divergence); independent dep.–arr. (≥30°); no parallel landings</td>
+        </tr>
+        <tr class="op-dependent">
+          <td>915 – 1 035 m</td>
+          <td id="sep-row3">Dependent parallel landings</td>
+        </tr>
+        <tr class="op-dependent">
+          <td>1 035 – 1 525 m</td>
+          <td id="sep-row4">Independent operations with Precision Radar (PRM)</td>
+        </tr>
+        <tr class="op-independent">
+          <td>&gt; 1 525 m</td>
+          <td id="sep-row5">Fully independent parallel operations</td>
+        </tr>
+      </tbody>
+    </table>
+    <span class="cite" id="cite-sep">Source: Slides 9–10 — ICAO Annex 14, Section 3.1.12, 2020</span>
+
+    <!-- +30/150 rule -->
+    <div class="interactive-box" style="margin-top: 32px;">
+      <h3 id="rule-title">The ±30/150 m Rule</h3>
+      <p class="sub" id="rule-sub">For independent dep.–arr. operations: the 760 m base separation is adjusted by ±30 m for every 150 m of threshold stagger — minimum 300 m. Watch the animation cycle through stagger positions.</p>
+
+      <!-- Animated SVG diagram -->
+      <div style="background:#000;border-radius:12px;padding:16px;margin:16px 0;overflow:hidden;">
+        <svg id="stagger-svg" viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+          <defs>
+            <marker id="st-arr-g" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#30d158"/></marker>
+            <marker id="st-arr-o" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#ff9f0a"/></marker>
+            <marker id="st-cap-b" markerWidth="4" markerHeight="8" refX="2" refY="4" orient="auto"><line x1="2" y1="0" x2="2" y2="8" stroke="#0a84ff" stroke-width="1.5"/></marker>
+          </defs>
+
+          <!-- RWY 1 (departure) — fixed -->
+          <rect x="60" y="50" width="380" height="22" rx="3" fill="#2c2c2e" stroke="#555" stroke-width="1.5"/>
+          <line x1="60" y1="61" x2="440" y2="61" stroke="#fff" stroke-width="1" stroke-dasharray="12,7" opacity="0.2"/>
+          <text x="44" y="65" font-size="10" fill="#ff9f0a" text-anchor="end" font-family="monospace">DEP</text>
+          <!-- Departure arrow -->
+          <line x1="68" y1="55" x2="120" y2="55" stroke="#ff9f0a" stroke-width="2" marker-end="url(#st-arr-o)"/>
+
+          <!-- RWY 2 (arrival) — threshold shifts, whole runway is fixed width, only threshold mark moves -->
+          <rect x="60" y="128" width="380" height="22" rx="3" fill="#2c2c2e" stroke="#555" stroke-width="1.5"/>
+          <line x1="60" y1="139" x2="440" y2="139" stroke="#fff" stroke-width="1" stroke-dasharray="12,7" opacity="0.2"/>
+          <text x="44" y="143" font-size="10" fill="#30d158" text-anchor="end" font-family="monospace">ARR</text>
+          <!-- Arrival arrow (right→left) -->
+          <line x1="432" y1="145" x2="380" y2="145" stroke="#30d158" stroke-width="2" marker-end="url(#st-arr-g)"/>
+
+          <!-- Threshold of RWY 2 (animated) -->
+          <line id="stag-thr" x1="250" y1="122" x2="250" y2="158" stroke="#fff" stroke-width="2"/>
+          <text id="stag-thr-label" x="250" y="118" font-size="9" fill="#a1a1a6" text-anchor="middle">THR</text>
+
+          <!-- Threshold of RWY 1 (fixed at right end) -->
+          <line x1="440" y1="44" x2="440" y2="80" stroke="#a1a1a6" stroke-width="1.5"/>
+          <text x="440" y="40" font-size="9" fill="#636366" text-anchor="middle">THR</text>
+
+          <!-- Stagger dimension arrow (horizontal between the two THR marks) -->
+          <line id="stag-dim-line" x1="250" y1="92" x2="440" y2="92" stroke="#0a84ff" stroke-width="1.5" marker-start="url(#st-cap-b)" marker-end="url(#st-cap-b)"/>
+          <rect id="stag-dim-bg" x="318" y="85" width="84" height="14" rx="3" fill="#000"/>
+          <text id="stag-dim-text" x="360" y="96" font-size="11" fill="#0a84ff" text-anchor="middle" font-weight="700">stagger: 0 m</text>
+
+          <!-- Centreline separation bracket (vertical) -->
+          <line x1="510" y1="61" x2="510" y2="139" stroke="#636366" stroke-width="1.2" marker-start="url(#st-cap-b)" marker-end="url(#st-cap-b)"/>
+          <rect x="496" y="92" width="28" height="14" rx="3" fill="#000"/>
+          <text x="510" y="102" font-size="9" fill="#636366" text-anchor="middle">760 m</text>
+
+          <!-- Required separation label -->
+          <rect id="stag-req-bg" x="160" y="168" width="240" height="22" rx="5" fill="#0a84ff22"/>
+          <text id="stag-req-text" x="280" y="183" font-size="12" fill="#0a84ff" text-anchor="middle" font-weight="700">Required separation: 760 m</text>
+
+          <!-- Direction label -->
+          <text id="stag-dir-text" x="280" y="20" font-size="11" fill="#636366" text-anchor="middle" font-style="italic">No stagger — base 760 m applies</text>
+        </svg>
+      </div>
+
+      <!-- Manual slider -->
+      <div class="slider-row">
+        <label id="stagger-label">Threshold stagger</label>
+        <input type="range" id="stagger-slider" min="-600" max="600" value="0" step="10" oninput="updateStagger(true)">
+        <span class="val" id="stagger-val">0 m</span>
+      </div>
+      <div class="sep-result">
+        <div class="result-label" id="req-sep-label">Required separation</div>
+        <div class="result-mode" id="req-sep-value">760 m</div>
+        <div class="result-desc" id="req-sep-desc">No stagger — standard 760 m applies.</div>
+      </div>
+      <!-- Play/pause -->
+      <div style="margin-top:12px;display:flex;gap:10px;align-items:center;">
+        <button id="stag-play-btn" onclick="toggleStaggerAnim()" style="background:#1c1c1e;border:1px solid #3a3a3c;color:#a1a1a6;padding:8px 20px;border-radius:20px;font-size:13px;cursor:pointer;transition:all 0.2s;">⏸ Pause</button>
+        <span style="font-size:12px;color:#636366;" id="stag-anim-label">Auto-cycling ±600 m in 10 m steps</span>
+      </div>
+      <span class="cite" id="cite-rule">Source: Slide 12 — ICAO Annex 14, 2004</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 6. Runway length -->
+  <div class="section-block" id="block-length">
+    <div class="section-label" id="label-length">Dimensioning</div>
+    <h2 id="title-length">Runway Length Calculation</h2>
+    <p id="desc-length">The minimum runway length is based on the reference aircraft's performance at MTOW, sea level, ISA conditions, no wind, 0% slope. Local conditions require correction factors:</p>
+    <ul id="list-corrections">
+      <li id="corr-altitude">Altitude correction: +7% per 300 m above sea level</li>
+      <li id="corr-temp">Temperature correction: +1% per 1°C above reference temperature (15°C)</li>
+      <li id="corr-slope">Slope correction: +10% per 1% longitudinal slope</li>
+    </ul>
+    <br>
+    <div class="interactive-box">
+      <h3 id="calc-title">Runway Length Calculator</h3>
+      <p class="sub" id="calc-sub">Source: Slides 20–21 — Vorlesung PuAFI, Start-Landebahnsystem, SoSe 2026</p>
+      <div class="calc-grid">
+        <div class="calc-input">
+          <label id="calc-base-label">BASE LENGTH (m)</label>
+          <input type="number" id="calc-base" value="2000" min="500" max="5000" oninput="calcLength()">
+        </div>
+        <div class="calc-input">
+          <label id="calc-alt-label">ALTITUDE (m above sea level)</label>
+          <input type="number" id="calc-alt" value="0" min="0" max="3000" oninput="calcLength()">
+        </div>
+        <div class="calc-input">
+          <label id="calc-temp-label">TEMPERATURE (°C)</label>
+          <input type="number" id="calc-temp" value="15" min="-20" max="50" oninput="calcLength()">
+        </div>
+        <div class="calc-input">
+          <label id="calc-slope-label">SLOPE (%)</label>
+          <input type="number" id="calc-slope" value="0" min="0" max="3" step="0.1" oninput="calcLength()">
+        </div>
+      </div>
+      <div class="calc-result-box">
+        <span class="label" id="calc-result-label">Required runway length</span>
+        <span class="value" id="calc-result">2 000 m</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 7. Declared distances (TORA/TODA/ASDA/LDA) -->
+  <div class="section-block" id="block-distances">
+    <div class="section-label" id="label-dist">Key Concepts</div>
+    <h2 id="title-dist">Declared Distances</h2>
+    <p id="desc-dist">Four key distances define runway usability and are published in the AIP:</p>
+    <div class="card-grid">
+      <div class="info-card">
+        <div class="badge">TORA</div>
+        <h3 id="tora-title">Take Off Run Available</h3>
+        <p id="tora-desc">The length of runway declared available for the ground run of an aircraft on takeoff. = Physical runway length.</p>
+      </div>
+      <div class="info-card">
+        <div class="badge">TODA</div>
+        <h3 id="toda-title">Take Off Distance Available</h3>
+        <p id="toda-desc">TORA + Clearway (if available). Represents the total distance for takeoff including initial climb area.</p>
+      </div>
+      <div class="info-card">
+        <div class="badge">ASDA</div>
+        <h3 id="asda-title">Accelerate Stop Distance Available</h3>
+        <p id="asda-desc">TORA + Stopway. The distance available to accelerate to decision speed and then stop in case of rejected takeoff.</p>
+      </div>
+      <div class="info-card">
+        <div class="badge">LDA</div>
+        <h3 id="lda-title">Landing Distance Available</h3>
+        <p id="lda-desc">The length of runway declared available for the ground run after landing. May differ from TORA if threshold is displaced.</p>
+      </div>
+    </div>
+
+    <!-- Annotated declared distances diagram -->
+    <div style="margin-top:28px;background:#0a0a0a;border-radius:16px;padding:24px;border:1px solid #1c1c1e;overflow:hidden;">
+      <p style="font-size:11px;font-weight:600;letter-spacing:2px;color:#636366;text-transform:uppercase;margin-bottom:16px;" id="dist-diag-label">Diagram — Declared Distances</p>
+      <svg viewBox="0 0 700 230" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;overflow:visible;">
+
+        <!-- ── Zone fills ── -->
+        <!-- Displaced threshold zone (hatched feel) -->
+        <rect x="40" y="60" width="50" height="30" rx="2" fill="#1a1a1a" stroke="#3a3a3c" stroke-width="1" stroke-dasharray="4,3"/>
+        <!-- Main runway pavement -->
+        <rect x="90" y="60" width="330" height="30" rx="0" fill="#2c2c2e" stroke="#3a3a3c" stroke-width="1"/>
+        <!-- Stopway -->
+        <rect x="420" y="60" width="70" height="30" rx="0" fill="#ff9f0a18" stroke="#ff9f0a" stroke-width="1.5" stroke-dasharray="5,3"/>
+        <!-- Clearway -->
+        <rect x="490" y="60" width="120" height="30" rx="0" fill="#30d15818" stroke="#30d158" stroke-width="1" stroke-dasharray="4,4"/>
+
+        <!-- Zone labels inside -->
+        <text x="65" y="79" font-size="9" fill="#636366" text-anchor="middle" font-family="monospace">DISP</text>
+        <text x="255" y="79" font-size="10" fill="#a1a1a6" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="600">RUNWAY PAVEMENT</text>
+        <text x="455" y="79" font-size="9" fill="#ff9f0a" text-anchor="middle" font-family="monospace">SWY</text>
+        <text x="550" y="79" font-size="9" fill="#30d158" text-anchor="middle" font-family="monospace">CWY</text>
+
+        <!-- Threshold marker line -->
+        <line x1="90" y1="52" x2="90" y2="100" stroke="#fff" stroke-width="2"/>
+        <text x="90" y="48" font-size="9" fill="#a1a1a6" text-anchor="middle">THR</text>
+
+        <!-- Displaced threshold marker -->
+        <line x1="40" y1="52" x2="40" y2="100" stroke="#636366" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <text x="40" y="48" font-size="8" fill="#636366" text-anchor="middle">DISP THR</text>
+
+        <!-- Runway end -->
+        <line x1="420" y1="52" x2="420" y2="100" stroke="#a1a1a6" stroke-width="1.5"/>
+        <text x="420" y="48" font-size="8" fill="#636366" text-anchor="middle">RWY END</text>
+
+        <!-- Centreline dashes -->
+        <line x1="90" y1="75" x2="420" y2="75" stroke="#636366" stroke-width="1" stroke-dasharray="12,8"/>
+
+        <!-- ── TORA ── -->
+        <line x1="90" y1="115" x2="420" y2="115" stroke="#0a84ff" stroke-width="1.5" marker-start="url(#d-cap)" marker-end="url(#d-cap-r)"/>
+        <rect x="218" y="108" width="44" height="14" rx="3" fill="#0a0a0a"/>
+        <text x="240" y="119" font-size="11" fill="#0a84ff" text-anchor="middle" font-weight="700">TORA</text>
+
+        <!-- ── TODA ── -->
+        <line x1="90" y1="133" x2="610" y2="133" stroke="#30d158" stroke-width="1.5" marker-start="url(#d-cap-g)" marker-end="url(#d-cap-gr)"/>
+        <rect x="326" y="126" width="48" height="14" rx="3" fill="#0a0a0a"/>
+        <text x="350" y="137" font-size="11" fill="#30d158" text-anchor="middle" font-weight="700">TODA</text>
+
+        <!-- ── ASDA ── -->
+        <line x1="90" y1="151" x2="490" y2="151" stroke="#ff9f0a" stroke-width="1.5" marker-start="url(#d-cap-o)" marker-end="url(#d-cap-or)"/>
+        <rect x="262" y="144" width="48" height="14" rx="3" fill="#0a0a0a"/>
+        <text x="286" y="155" font-size="11" fill="#ff9f0a" text-anchor="middle" font-weight="700">ASDA</text>
+
+        <!-- ── LDA ── -->
+        <line x1="40" y1="169" x2="420" y2="169" stroke="#ff453a" stroke-width="1.5" marker-start="url(#d-cap-red)" marker-end="url(#d-cap-redr)"/>
+        <rect x="212" y="162" width="36" height="14" rx="3" fill="#0a0a0a"/>
+        <text x="230" y="173" font-size="11" fill="#ff453a" text-anchor="middle" font-weight="700">LDA</text>
+
+        <!-- vertical drop lines -->
+        <line x1="40" y1="100" x2="40" y2="175" stroke="#636366" stroke-width="0.8" stroke-dasharray="2,3"/>
+        <line x1="90" y1="100" x2="90" y2="175" stroke="#636366" stroke-width="0.8" stroke-dasharray="2,3"/>
+        <line x1="420" y1="100" x2="420" y2="175" stroke="#636366" stroke-width="0.8" stroke-dasharray="2,3"/>
+        <line x1="490" y1="100" x2="490" y2="157" stroke="#636366" stroke-width="0.8" stroke-dasharray="2,3"/>
+        <line x1="610" y1="100" x2="610" y2="139" stroke="#636366" stroke-width="0.8" stroke-dasharray="2,3"/>
+
+        <!-- Legend -->
+        <rect x="40" y="195" width="10" height="10" rx="2" fill="#0a84ff"/>
+        <text x="55" y="204" font-size="10" fill="#a1a1a6">TORA</text>
+        <rect x="120" y="195" width="10" height="10" rx="2" fill="#30d158"/>
+        <text x="135" y="204" font-size="10" fill="#a1a1a6">TODA = TORA + CWY</text>
+        <rect x="310" y="195" width="10" height="10" rx="2" fill="#ff9f0a"/>
+        <text x="325" y="204" font-size="10" fill="#a1a1a6">ASDA = TORA + SWY</text>
+        <rect x="500" y="195" width="10" height="10" rx="2" fill="#ff453a"/>
+        <text x="515" y="204" font-size="10" fill="#a1a1a6">LDA (displaced THR)</text>
+
+        <defs>
+          <marker id="d-cap" markerWidth="4" markerHeight="8" refX="2" refY="4" orient="auto"><line x1="2" y1="0" x2="2" y2="8" stroke="#0a84ff" stroke-width="1.5"/></marker>
+          <marker id="d-cap-r" markerWidth="4" markerHeight="8" refX="2" refY="4" orient="auto"><line x1="2" y1="0" x2="2" y2="8" stroke="#0a84ff" stroke-width="1.5"/></marker>
+          <marker id="d-cap-g" markerWidth="4" markerHeight="8" refX="2" refY="4" orient="auto"><line x1="2" y1="0" x2="2" y2="8" stroke="#30d158" stroke-width="1.5"/></marker>
+          <marker id="d-cap-gr" markerWidth="4" markerHeight="8" refX="2" refY="4" orient="auto"><line x1="2" y1="0" x2="2" y2="8" stroke="#30d158" stroke-width="1.5"/></marker>
+          <marker id="d-cap-o" markerWidth="4" markerHeight="8" refX="2" refY="4" orient="auto"><line x1="2" y1="0" x2="2" y2="8" stroke="#ff9f0a" stroke-width="1.5"/></marker>
+          <marker id="d-cap-or" markerWidth="4" markerHeight="8" refX="2" refY="4" orient="auto"><line x1="2" y1="0" x2="2" y2="8" stroke="#ff9f0a" stroke-width="1.5"/></marker>
+          <marker id="d-cap-red" markerWidth="4" markerHeight="8" refX="2" refY="4" orient="auto"><line x1="2" y1="0" x2="2" y2="8" stroke="#ff453a" stroke-width="1.5"/></marker>
+          <marker id="d-cap-redr" markerWidth="4" markerHeight="8" refX="2" refY="4" orient="auto"><line x1="2" y1="0" x2="2" y2="8" stroke="#ff453a" stroke-width="1.5"/></marker>
+        </defs>
+      </svg>
+    </div>
+    <span class="cite" id="cite-dist">Source: Slide 30 — ICAO ADM Part 1</span>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 8. Components: Strip, Stopway, Clearway -->
+  <div class="section-block" id="block-components">
+    <div class="section-label" id="label-comp">Infrastructure</div>
+    <h2 id="title-comp">Runway Components</h2>
+
+    <!-- Annotated cross-section / top-view diagram -->
+    <div style="background:#0a0a0a;border-radius:16px;padding:24px;border:1px solid #1c1c1e;margin-bottom:28px;overflow:hidden;">
+      <p style="font-size:11px;font-weight:600;letter-spacing:2px;color:#636366;text-transform:uppercase;margin-bottom:16px;" id="comp-diag-label">Diagram — Runway Components (Top View)</p>
+      <svg viewBox="0 0 700 310" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+
+        <!-- ══ Layer 1: Strip (outermost) ══ -->
+        <rect x="20" y="60" width="660" height="150" rx="6" fill="#1e2a1e" stroke="#30d158" stroke-width="2"/>
+
+        <!-- ══ Layer 2: Graded portion ══ -->
+        <rect x="20" y="88" width="660" height="94" rx="3" fill="#1c2420" stroke="#2d5a3d" stroke-width="1.5" stroke-dasharray="6,3"/>
+
+        <!-- ══ Layer 3: Shoulders ══ -->
+        <rect x="20" y="105" width="660" height="60" rx="2" fill="#252e25" stroke="#3d6b3d" stroke-width="1.5"/>
+
+        <!-- ══ Layer 4: Runway pavement (bright) ══ -->
+        <rect x="110" y="110" width="480" height="50" rx="3" fill="#3a3a3c" stroke="#888" stroke-width="2"/>
+        <!-- Centreline dashes -->
+        <line x1="110" y1="135" x2="590" y2="135" stroke="#fff" stroke-width="1.5" stroke-dasharray="18,10" opacity="0.5"/>
+        <!-- Runway end markers -->
+        <line x1="110" y1="104" x2="110" y2="166" stroke="#fff" stroke-width="2.5" opacity="0.7"/>
+        <line x1="590" y1="104" x2="590" y2="166" stroke="#fff" stroke-width="2.5" opacity="0.7"/>
+
+        <!-- ══ RESA zones (orange) ══ -->
+        <rect x="20" y="110" width="90" height="50" rx="2" fill="#ff9f0a28" stroke="#ff9f0a" stroke-width="2"/>
+        <text x="65" y="132" font-size="9" fill="#ff9f0a" text-anchor="middle" font-weight="700">RESA</text>
+        <text x="65" y="145" font-size="8" fill="#ff9f0a88" text-anchor="middle">≥90 m</text>
+        <rect x="590" y="110" width="90" height="50" rx="2" fill="#ff9f0a28" stroke="#ff9f0a" stroke-width="2"/>
+        <text x="635" y="132" font-size="9" fill="#ff9f0a" text-anchor="middle" font-weight="700">RESA</text>
+        <text x="635" y="145" font-size="8" fill="#ff9f0a88" text-anchor="middle">≥90 m</text>
+
+        <!-- ══ Blast pads (red, innermost at ends) ══ -->
+        <rect x="20" y="110" width="46" height="50" rx="2" fill="#ff3b3030" stroke="#ff3b30" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <text x="43" y="132" font-size="8" fill="#ff3b30" text-anchor="middle" font-weight="700">BLAST</text>
+        <text x="43" y="143" font-size="8" fill="#ff3b3088" text-anchor="middle">PAD</text>
+        <rect x="634" y="110" width="46" height="50" rx="2" fill="#ff3b3030" stroke="#ff3b30" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <text x="657" y="132" font-size="8" fill="#ff3b30" text-anchor="middle" font-weight="700">BLAST</text>
+        <text x="657" y="143" font-size="8" fill="#ff3b3088" text-anchor="middle">PAD</text>
+
+        <!-- ══ Pavement label ══ -->
+        <text x="350" y="130" font-size="11" fill="#ccc" text-anchor="middle" font-weight="600">RUNWAY PAVEMENT</text>
+        <text x="350" y="145" font-size="9" fill="#888" text-anchor="middle">18–60 m wide</text>
+
+        <!-- ════ MEASUREMENT CALLOUT CHIPS below diagram ════ -->
+
+        <!-- Chip row 1: Strip width -->
+        <!-- Arrow spanning full strip width -->
+        <line x1="22" y1="225" x2="678" y2="225" stroke="#30d158" stroke-width="1.5" marker-start="url(#cc-g)" marker-end="url(#cc-g)"/>
+        <!-- Chip -->
+        <rect x="282" y="216" width="136" height="18" rx="9" fill="#30d158" opacity="0.9"/>
+        <text x="350" y="229" font-size="10" fill="#000" text-anchor="middle" font-weight="700">STRIP WIDTH: 150–300 m</text>
+
+        <!-- Chip row 2: Runway pavement width -->
+        <line x1="112" y1="247" x2="588" y2="247" stroke="#888" stroke-width="1.5" marker-start="url(#cc-w)" marker-end="url(#cc-w)"/>
+        <rect x="286" y="238" width="128" height="18" rx="9" fill="#555"/>
+        <text x="350" y="251" font-size="10" fill="#fff" text-anchor="middle" font-weight="700">RWY WIDTH: 18–60 m</text>
+
+        <!-- Chip row 3: RESA depth -->
+        <line x1="22" y1="269" x2="108" y2="269" stroke="#ff9f0a" stroke-width="1.5" marker-start="url(#cc-o)" marker-end="url(#cc-o)"/>
+        <rect x="26" y="260" width="80" height="18" rx="9" fill="#ff9f0a" opacity="0.9"/>
+        <text x="66" y="273" font-size="9" fill="#000" text-anchor="middle" font-weight="700">RESA ≥ 90 m</text>
+
+        <!-- Chip row 3b: RESA depth right -->
+        <line x1="592" y1="269" x2="678" y2="269" stroke="#ff9f0a" stroke-width="1.5" marker-start="url(#cc-o)" marker-end="url(#cc-o)"/>
+        <rect x="596" y="260" width="80" height="18" rx="9" fill="#ff9f0a" opacity="0.9"/>
+        <text x="636" y="273" font-size="9" fill="#000" text-anchor="middle" font-weight="700">RESA ≥ 90 m</text>
+
+        <!-- Chip row 4: Strip 60m end extensions -->
+        <line x1="22" y1="291" x2="108" y2="291" stroke="#30d158" stroke-width="1" stroke-dasharray="3,2"/>
+        <line x1="22" y1="287" x2="22" y2="295" stroke="#30d158" stroke-width="1.5"/>
+        <line x1="108" y1="287" x2="108" y2="295" stroke="#30d158" stroke-width="1.5"/>
+        <text x="65" y="303" font-size="8" fill="#30d15888" text-anchor="middle">strip ext. 60 m</text>
+        <line x1="592" y1="291" x2="678" y2="291" stroke="#30d158" stroke-width="1" stroke-dasharray="3,2"/>
+        <line x1="592" y1="287" x2="592" y2="295" stroke="#30d158" stroke-width="1.5"/>
+        <line x1="678" y1="287" x2="678" y2="295" stroke="#30d158" stroke-width="1.5"/>
+        <text x="635" y="303" font-size="8" fill="#30d15888" text-anchor="middle">strip ext. 60 m</text>
+
+        <!-- ══ Layer labels (leader lines from sides) ══ -->
+        <!-- Strip -->
+        <line x1="20" y1="70" x2="8" y2="55" stroke="#30d158" stroke-width="1"/>
+        <rect x="-2" y="44" width="42" height="13" rx="6" fill="#30d15888"/>
+        <text x="19" y="54" font-size="9" fill="#000" text-anchor="middle" font-weight="700">STRIP</text>
+
+        <!-- Graded -->
+        <line x1="20" y1="96" x2="8" y2="88" stroke="#2d5a3d" stroke-width="1"/>
+        <text x="3" y="86" font-size="8" fill="#2d5a3d">GRADED</text>
+
+        <!-- Shoulder -->
+        <line x1="20" y1="115" x2="4" y2="108" stroke="#3d6b3d" stroke-width="1"/>
+        <text x="2" y="106" font-size="8" fill="#3d6b3d">SHOULDER</text>
+
+        <defs>
+          <marker id="cc-g" markerWidth="4" markerHeight="8" refX="2" refY="4" orient="auto">
+            <line x1="2" y1="0" x2="2" y2="8" stroke="#30d158" stroke-width="1.5"/>
+          </marker>
+          <marker id="cc-w" markerWidth="4" markerHeight="8" refX="2" refY="4" orient="auto">
+            <line x1="2" y1="0" x2="2" y2="8" stroke="#888" stroke-width="1.5"/>
+          </marker>
+          <marker id="cc-o" markerWidth="4" markerHeight="8" refX="2" refY="4" orient="auto">
+            <line x1="2" y1="0" x2="2" y2="8" stroke="#ff9f0a" stroke-width="1.5"/>
+          </marker>
+        </defs>
+      </svg>
+    </div>
+      <div class="info-card">
+        <div class="badge" id="comp-strip-badge">Strip</div>
+        <h3 id="comp-strip-title">Runway Strip</h3>
+        <p id="comp-strip-desc">A rectangular area surrounding the runway and stopways. Provides a buffer zone. Extends 60 m beyond runway ends (code 2–4) and 150–300 m laterally for precision runways.</p>
+      </div>
+      <div class="info-card">
+        <div class="badge" id="comp-rsa-badge">RESA</div>
+        <h3 id="comp-rsa-title">Runway End Safety Area</h3>
+        <p id="comp-rsa-desc">Located at each end of the strip. Minimum 90 m long, width equal to strip width (min. 2× runway width). Extends 240 m for code 3–4, 120 m for code 1–2.</p>
+      </div>
+      <div class="info-card">
+        <div class="badge" id="comp-stop-badge">Stopway</div>
+        <h3 id="comp-stop-title">Stopway (SWY)</h3>
+        <p id="comp-stop-desc">A prepared area beyond the runway end able to support aircraft during an aborted takeoff without structural damage. Same width as runway. Friction similar to wet runway surface.</p>
+      </div>
+      <div class="info-card">
+        <div class="badge" id="comp-cwy-badge">Clearway</div>
+        <h3 id="comp-cwy-title">Clearway (CWY)</h3>
+        <p id="comp-cwy-desc">Unpaved obstacle-free rectangular area beyond the runway. Max length = 50% of TORA. Min width 150 m. Max slope +1.25%. Under airport authority control.</p>
+      </div>
+      <div class="info-card">
+        <div class="badge" id="comp-shoulder-badge">Shoulder</div>
+        <h3 id="comp-shoulder-title">Shoulders & Blast Pads</h3>
+        <p id="comp-shoulder-desc">Structural zones adjacent to pavement. Must withstand jet blast forces. Blast pad: 120 m for large aircraft (e.g. B747), 60 m for smaller. Code D/E: 60 m total width; Code F: 75 m.</p>
+      </div>
+      <div class="info-card">
+        <div class="badge" id="comp-graded-badge">Graded</div>
+        <h3 id="comp-graded-title">Graded Portion of Strip</h3>
+        <p id="comp-graded-desc">The compacted part of the strip surrounding the runway. Max sinkage = 15 cm — must not cause structural damage or nose gear collapse.</p>
+      </div>
+    </div>
+    <span class="cite" id="cite-comp">Source: Slides 22–29 — ICAO Annex 14, ADM Part 1</span>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 9. Runway widths -->
+  <div class="section-block" id="block-widths">
+    <div class="section-label" id="label-widths">Dimensioning</div>
+    <h2 id="title-widths">Runway Widths</h2>
+    <p id="desc-widths">Runway widths (full load-bearing pavement) per ARC code combination:</p>
+    <table class="arc-table">
+      <thead>
+        <tr>
+          <th id="wth-letter">Code Letter</th>
+          <th id="wth-1">Code 1</th>
+          <th id="wth-2">Code 2</th>
+          <th id="wth-3">Code 3</th>
+          <th id="wth-4">Code 4</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>A</td><td>18 m</td><td>23 m</td><td>30 m</td><td>—</td></tr>
+        <tr><td>B</td><td>18 m</td><td>23 m</td><td>30 m</td><td>—</td></tr>
+        <tr><td>C</td><td>23 m</td><td>30 m</td><td>30 m</td><td>45 m</td></tr>
+        <tr><td>D</td><td>—</td><td>—</td><td>45 m</td><td>45 m</td></tr>
+        <tr><td>E</td><td>—</td><td>—</td><td>—</td><td>45 m</td></tr>
+        <tr class="highlight"><td>F</td><td>—</td><td>—</td><td>—</td><td>60 m</td></tr>
+      </tbody>
+    </table>
+    <span class="cite" id="cite-widths">Source: Slide 19 — Mensen; Note: precision approach runway ≥ 30 m for code 1 or 2</span>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 10. Orientation -->
+  <div class="section-block" id="block-orient">
+    <div class="section-label" id="label-orient">Orientation</div>
+    <h2 id="title-orient">Runway Orientation & Naming</h2>
+    <p id="desc-orient">Runways are named by their magnetic heading rounded to the nearest 10°, divided by 10. The two ends of a runway differ by 18:</p>
+    <div class="card-grid">
+      <div class="info-card">
+        <h3 id="naming-ex-title">Naming Example</h3>
+        <p id="naming-ex-desc">"Runway 22" = 220° magnetic azimuth. Opposite end = "Runway 04". Together: "Runway 04/22".</p>
+      </div>
+      <div class="info-card">
+        <h3 id="naming-parallel-title">Parallel Designators</h3>
+        <p id="naming-parallel-desc">For 2–3 parallel runways: L (Left), C (Center), R (Right) are appended. Example: 08L, 08C, 08R at Frankfurt.</p>
+      </div>
+    </div>
+    <span class="cite" id="cite-orient">Source: Slide 41 — Vorlesung PuAFI, Start-Landebahnsystem, SoSe 2026</span>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 11. Wind / Usability factor -->
+  <div class="section-block" id="block-wind">
+    <div class="section-label" id="label-wind">Usability</div>
+    <h2 id="title-wind">Usability Factor & Crosswind Limits</h2>
+    <p id="desc-wind">Per ICAO Annex 14, the runway system must achieve a usability factor of at least 95% — meaning the crosswind component must be within limits on 95% of days per year. A 95% factor means ~18 days/year of potential restriction, which may be unacceptable for large airports. Solutions: multiple runways in different orientations, or setting a higher usability target.</p>
+    <br>
+    <table class="crosswind-table">
+      <thead>
+        <tr>
+          <th id="cw-reflength">Reference Length</th>
+          <th id="cw-maxcomponent">Max. Crosswind Component</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td id="cw-row1-len">≥ 1 500 m</td>
+          <td id="cw-row1-val">37 km/h (20 kt)</td>
+        </tr>
+        <tr>
+          <td id="cw-row2-len">1 200 – 1 499 m</td>
+          <td id="cw-row2-val">24 km/h (13 kt)</td>
+        </tr>
+        <tr>
+          <td id="cw-row3-len">&lt; 1 200 m</td>
+          <td id="cw-row3-val">19 km/h (10 kt)</td>
+        </tr>
+      </tbody>
+    </table>
+    <span class="cite" id="cite-wind">Source: Slide 35 — ICAO Annex 14, Section 3.1.3, 2020</span>
+    <br><br>
+    <p id="desc-windrose">The <strong>Windrose method</strong> uses statistical wind distribution data to determine optimal runway heading. Two parallel lines tangent to the maximum crosswind circle are drawn on the wind rose — the runway orientation between them achieves the required usability factor.</p>
+    <span class="cite" id="cite-windrose">Source: Slides 37–38 — Ashford, Wright, 1992 / Horonjeff & McKelvey, 1994</span>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 12. Airspace structure -->
+  <div class="section-block" id="block-airspace">
+    <div class="section-label" id="label-airspace">Airspace</div>
+    <h2 id="title-airspace">German Airspace Structure</h2>
+    <p id="desc-airspace">German airspace is structured into ICAO classes. Around airports, controlled airspace (CTR = Class D) ensures separation of IFR and VFR traffic. Higher classes apply at altitude:</p>
+    <div class="card-grid">
+      <div class="info-card">
+        <div class="badge">Class C</div>
+        <h3>Upper Airspace</h3>
+        <p id="airspace-c">Above FL 100 — all flights require ATC clearance and separation.</p>
+      </div>
+      <div class="info-card">
+        <div class="badge">Class D</div>
+        <h3>CTR / Control Zone</h3>
+        <p id="airspace-d">Surrounds airports. IFR separation, VFR requires clearance. Extends from ground to defined altitude.</p>
+      </div>
+      <div class="info-card">
+        <div class="badge">Class E</div>
+        <h3>Lower Controlled</h3>
+        <p id="airspace-e">IFR separated, VFR not separated but informed. Most low-level cruise airspace.</p>
+      </div>
+      <div class="info-card">
+        <div class="badge">Class G</div>
+        <h3>Uncontrolled</h3>
+        <p id="airspace-g">No ATC service. Pilots responsible for own separation. Lowest airspace layer in rural areas.</p>
+      </div>
+    </div>
+    <span class="cite" id="cite-airspace">Source: Slides 44–46 — DFS (Deutsche Flugsicherung)</span>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 13. Lighting & Markings -->
+  <div class="section-block" id="block-lighting">
+    <div class="section-label" id="label-lighting">Lighting & Markings</div>
+    <h2 id="title-lighting">Befeuerung & Markierungen</h2>
+    <p id="desc-lighting">Runway lighting and markings guide pilots during approach, landing, and ground movement — especially in low-visibility conditions.</p>
+
+    <div class="card-grid" style="margin-top: 24px;">
+      <div class="info-card">
+        <div class="badge" id="light-approach-badge">Approach</div>
+        <h3 id="light-approach-title">Approach Lighting (ALS)</h3>
+        <p id="light-approach-desc">CALVERT or ALPA-ATA system. Required for all CAT levels. Crossbars at 150 m and 300 m from threshold for CAT II/III.</p>
+      </div>
+      <div class="info-card">
+        <div class="badge" id="light-edge-badge">Edge</div>
+        <h3 id="light-edge-title">Runway Edge Lights</h3>
+        <p id="light-edge-desc">White lights along runway edges spaced max. 60 m apart. Mandatory for all instrument runways.</p>
+      </div>
+      <div class="info-card">
+        <div class="badge" id="light-centerline-badge">Centre</div>
+        <h3 id="light-centerline-title">Centreline Lights</h3>
+        <p id="light-centerline-desc">White lights along runway centre. Required for CAT II/III. Optional for CAT I with dense traffic.</p>
+      </div>
+      <div class="info-card">
+        <div class="badge" id="light-tdz-badge">TDZ</div>
+        <h3 id="light-tdz-title">Touchdown Zone Lights</h3>
+        <p id="light-tdz-desc">Bilateral barrettes in first 900 m. Required for CAT II/III to mark the touchdown zone.</p>
+      </div>
+      <div class="info-card">
+        <div class="badge" id="light-threshold-badge">Threshold</div>
+        <h3 id="light-threshold-title">Threshold Lights</h3>
+        <p id="light-threshold-desc">Green lights across runway threshold, spacing max. 3 m. Mandatory for all instrument runways.</p>
+      </div>
+      <div class="info-card">
+        <div class="badge" id="light-stopbar-badge">Stop Bar</div>
+        <h3 id="light-stopbar-title">Stop Bar Lights</h3>
+        <p id="light-stopbar-desc">Red lights across taxiway at runway holding position. CAT II/III mandatory. Prevent runway incursion.</p>
+      </div>
+    </div>
+    <span class="cite" id="cite-lighting">Source: Slides 47–50 — Siemens AG / ICAO Annex 14</span>
+
+    <!-- CAT table -->
+    <div style="margin-top: 40px;">
+      <h3 id="cat-title" style="font-size: 22px; font-weight: 600; margin-bottom: 16px;">ILS Categories (CAT)</h3>
+      <div class="cat-cards">
+        <div class="cat-card">
+          <div class="cat-badge">CAT I</div>
+          <div class="cat-desc" id="cat1-desc">800 m meteorological visibility, Decision Height &gt; 60 m (200 ft), minimum RVR 550 m.</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-badge">CAT II</div>
+          <div class="cat-desc" id="cat2-desc">400 m visibility, DH 30–60 m (100–200 ft), minimum RVR 300 m.</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-badge">CAT IIIA</div>
+          <div class="cat-desc" id="cat3a-desc">200 m visibility, DH 15–30 m (50–100 ft), minimum RVR 200 m.</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-badge">CAT IIIB</div>
+          <div class="cat-desc" id="cat3b-desc">DH &lt; 15 m (0–50 ft), RVR 75–200 m. Requires enhanced autopilot and lighting.</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-badge">CAT IIIC</div>
+          <div class="cat-desc" id="cat3c-desc">No minima — zero RVR and no DH. Currently not implemented at any airport worldwide.</div>
+        </div>
+      </div>
+      <span class="cite" id="cite-cat">Source: Slide 51 — ICAO Annex 10, Allwetterflugbetriebsstufen</span>
+    </div>
+
+    <!-- PAPI Interactive -->
+    <div class="interactive-box" style="margin-top: 40px;">
+      <h3 id="papi-title">PAPI — Precision Approach Path Indicator</h3>
+      <p class="sub" id="papi-sub">Four lights show the pilot whether they are above, on, or below the glideslope. Move the slider to simulate approach height.</p>
+      <div class="papi-widget">
+        <div class="papi-lights" id="papi-lights">
+          <div class="papi-light" id="p1"></div>
+          <div class="papi-light" id="p2"></div>
+          <div class="papi-light" id="p3"></div>
+          <div class="papi-light" id="p4"></div>
+        </div>
+        <div class="papi-label" id="papi-reading">Adjust the slider to see PAPI indication</div>
+        <input type="range" class="papi-slider" id="papi-slider" min="0" max="4" value="2" step="1" oninput="updatePAPI()">
+        <div style="display:flex; justify-content:space-between; width:100%; max-width:300px; font-size:12px; color:#636366;">
+          <span id="papi-low">Too low</span>
+          <span id="papi-on">On slope</span>
+          <span id="papi-high">Too high</span>
+        </div>
+      </div>
+      <span class="cite" id="cite-papi">Source: Slides 52–53 — Honeywell Airport Systems / Horonjeff & McKelvey, 1994</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- Vivo companion -->
+<div class="companion-wrapper">
+  <img src="images/Vivo_heart.png" class="companion" id="companion" />
+  <div class="speech-bubble" id="vivo-text">Hover over me for tips. Use the sliders to explore the rules interactively!</div>
+</div>
+
+<script src="app.js"></script>
+<script>
+// ── Config diagrams ──
+const cfgData = {
+  single: {
+    nameEN: 'Single Runway', nameDE: 'Einbahnsystem',
+    descEN: 'One runway — the simplest configuration. Aircraft land and take off in the same or opposite direction. Capacity: ~180–230k movements/year.',
+    descDE: 'Eine Bahn — einfachste Konfiguration. Kapazität: ~180–230 Tsd. Flugbewegungen/Jahr.',
+    svg: `<svg viewBox="0 0 260 140" xmlns="http://www.w3.org/2000/svg">
+      <!-- Runway -->
+      <rect x="30" y="56" width="200" height="28" rx="3" fill="#2c2c2e" stroke="#555" stroke-width="1.5"/>
+      <line x1="30" y1="70" x2="230" y2="70" stroke="#fff" stroke-width="1" stroke-dasharray="14,8" opacity="0.25"/>
+      <!-- Landing arrow: comes from right, points LEFT into runway. Line ends at rect edge x=230, head faces left -->
+      <line x1="258" y1="62" x2="232" y2="62" stroke="#30d158" stroke-width="2.5" marker-end="url(#sg-land)"/>
+      <!-- Takeoff arrow: starts at rect edge x=30, points RIGHT away from runway -->
+      <line x1="28" y1="78" x2="70" y2="78" stroke="#ff9f0a" stroke-width="2.5" marker-end="url(#sg-dep)"/>
+      <line x1="232" y1="78" x2="258" y2="78" stroke="#ff9f0a" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#sg-dep2)"/>
+      <!-- Labels -->
+      <text x="130" y="46" font-size="10" fill="#636366" text-anchor="middle" font-family="monospace">RWY 09 / 27</text>
+      <text x="14" y="82" font-size="9" fill="#ff9f0a">27→</text>
+      <text x="233" y="58" font-size="9" fill="#30d158">←09</text>
+      <defs>
+        <marker id="sg-land" markerWidth="8" markerHeight="8" refX="8" refY="3" orient="auto">
+          <path d="M8,0 L8,6 L0,3 z" fill="#30d158"/>
+        </marker>
+        <marker id="sg-dep" markerWidth="8" markerHeight="8" refX="0" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#ff9f0a"/>
+        </marker>
+        <marker id="sg-dep2" markerWidth="8" markerHeight="8" refX="0" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#ff9f0a"/>
+        </marker>
+      </defs>
+    </svg>`
+  },
+  parallel: {
+    nameEN: 'Parallel Runways', nameDE: 'Parallelbahnsystem',
+    descEN: 'Two or more runways side by side. Independent or dependent operations depending on centreline separation. Close (<1500 m): ~180–380k/year. Far (>1500 m): ~310–380k/year.',
+    descDE: 'Zwei oder mehr parallele Bahnen. Abhängig oder unabhängig je nach Bahnabstand. Nah (<1500 m): ~180–380 Tsd./Jahr. Weit (>1500 m): ~310–380 Tsd./Jahr.',
+    svg: `<svg viewBox="0 0 260 140" xmlns="http://www.w3.org/2000/svg">
+      <!-- Runway 1 -->
+      <rect x="30" y="28" width="200" height="22" rx="3" fill="#2c2c2e" stroke="#555" stroke-width="1.5"/>
+      <line x1="30" y1="39" x2="230" y2="39" stroke="#fff" stroke-width="1" stroke-dasharray="12,7" opacity="0.25"/>
+      <!-- Runway 2 -->
+      <rect x="30" y="90" width="200" height="22" rx="3" fill="#2c2c2e" stroke="#555" stroke-width="1.5"/>
+      <line x1="30" y1="101" x2="230" y2="101" stroke="#fff" stroke-width="1" stroke-dasharray="12,7" opacity="0.25"/>
+      <!-- Separation dimension -->
+      <line x1="245" y1="39" x2="245" y2="101" stroke="#0a84ff" stroke-width="1.5" marker-start="url(#pg-capT)" marker-end="url(#pg-capB)"/>
+      <rect x="234" y="62" width="22" height="14" rx="3" fill="#000"/>
+      <text x="245" y="73" font-size="9" fill="#0a84ff" text-anchor="middle" font-weight="700">S</text>
+      <!-- Landing arrow RWY1: comes from right side, points LEFT, head outside rect -->
+      <line x1="248" y1="33" x2="232" y2="33" stroke="#30d158" stroke-width="2.5" marker-end="url(#pg-land)"/>
+      <!-- Takeoff arrow RWY2: starts at left rect edge, points RIGHT -->
+      <line x1="32" y1="97" x2="78" y2="97" stroke="#ff9f0a" stroke-width="2.5" marker-end="url(#pg-dep)"/>
+      <line x1="232" y1="97" x2="248" y2="97" stroke="#ff9f0a" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#pg-dep2)"/>
+      <!-- Labels -->
+      <text x="10" y="43" font-size="9" fill="#636366">L</text>
+      <text x="10" y="105" font-size="9" fill="#636366">R</text>
+      <defs>
+        <marker id="pg-capT" markerWidth="4" markerHeight="8" refX="2" refY="1" orient="auto">
+          <line x1="0" y1="1" x2="4" y2="1" stroke="#0a84ff" stroke-width="1.5"/>
+        </marker>
+        <marker id="pg-capB" markerWidth="4" markerHeight="8" refX="2" refY="7" orient="auto">
+          <line x1="0" y1="7" x2="4" y2="7" stroke="#0a84ff" stroke-width="1.5"/>
+        </marker>
+        <marker id="pg-land" markerWidth="8" markerHeight="8" refX="8" refY="3" orient="auto">
+          <path d="M8,0 L8,6 L0,3 z" fill="#30d158"/>
+        </marker>
+        <marker id="pg-dep" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#ff9f0a"/>
+        </marker>
+        <marker id="pg-dep2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#ff9f0a"/>
+        </marker>
+      </defs>
+    </svg>`
+  },
+  intersect: {
+    nameEN: 'Intersecting Runways', nameDE: 'Kreuzbahnsystem',
+    descEN: 'Two runways crossing at an angle. Enables operations in different wind directions. The intersection position affects capacity significantly. ~200–2600k movements/year.',
+    descDE: 'Zwei sich kreuzende Bahnen in unterschiedlicher Ausrichtung. Ermöglicht Betrieb bei verschiedenen Windrichtungen. ~200–2600 Tsd. Flugbewegungen/Jahr.',
+    svg: `<svg viewBox="0 0 260 140" xmlns="http://www.w3.org/2000/svg">
+      <!-- RWY 1: horizontal -->
+      <rect x="10" y="57" width="240" height="22" rx="2" fill="#2c2c2e" stroke="#555" stroke-width="1.5"/>
+      <line x1="10" y1="68" x2="250" y2="68" stroke="#fff" stroke-width="1" stroke-dasharray="12,7" opacity="0.2"/>
+      <!-- RWY 2: diagonal (rotated around centre 130,68) -->
+      <g transform="rotate(-40, 130, 68)">
+        <rect x="10" y="57" width="240" height="22" rx="2" fill="#2c2c2e" stroke="#4a4a4a" stroke-width="1.5" opacity="0.9"/>
+        <line x1="10" y1="68" x2="250" y2="68" stroke="#fff" stroke-width="1" stroke-dasharray="12,7" opacity="0.2"/>
+      </g>
+      <!-- Intersection highlight on top -->
+      <circle cx="130" cy="68" r="10" fill="#0a84ff22" stroke="#0a84ff" stroke-width="1.5"/>
+      <text x="130" y="72" font-size="9" fill="#0a84ff" text-anchor="middle" font-weight="700">X</text>
+      <!-- RWY 1 landing arrow: straight right→left along RWY1 -->
+      <line x1="238" y1="61" x2="194" y2="61" stroke="#30d158" stroke-width="2.5" marker-end="url(#ix-land)"/>
+      <!-- RWY 2 takeoff arrow: along the diagonal direction, departing top-right -->
+      <line x1="144" y1="56" x2="164" y2="34" stroke="#ff9f0a" stroke-width="2.5" stroke-dasharray="5,3" marker-end="url(#ix-dep)"/>
+      <!-- Labels -->
+      <text x="18" y="54" font-size="9" fill="#636366" font-family="monospace">RWY 1</text>
+      <text x="184" y="28" font-size="9" fill="#636366" font-family="monospace">RWY 2</text>
+      <defs>
+        <marker id="ix-land" markerWidth="8" markerHeight="8" refX="0" refY="3" orient="auto">
+          <path d="M8,0 L8,6 L0,3 z" fill="#30d158"/>
+        </marker>
+        <marker id="ix-dep" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#ff9f0a"/>
+        </marker>
+      </defs>
+    </svg>`
+  },
+  openv: {
+    nameEN: 'Open-V Runways', nameDE: 'Konvergierendes Bahnsystem',
+    descEN: 'V-shaped runways diverging from a common origin with no physical intersection. Converging variant: ~230–270k/year. Allows simultaneous independent operations when diverging.',
+    descDE: 'V-förmig auseinanderlaufende Bahnen ohne Schnittpunkt. Konvergierend: ~230–270 Tsd./Jahr. Ermöglicht simultane unabhängige Abflüge bei Divergenz.',
+    svg: `<svg viewBox="0 0 260 140" xmlns="http://www.w3.org/2000/svg">
+      <!-- Upper runway angled up-right -->
+      <g transform="rotate(-18, 40, 70)">
+        <rect x="40" y="59" width="200" height="22" rx="2" fill="#2c2c2e" stroke="#555" stroke-width="1.5"/>
+        <line x1="40" y1="70" x2="240" y2="70" stroke="#fff" stroke-width="1" stroke-dasharray="12,7" opacity="0.2"/>
+      </g>
+      <!-- Lower runway angled down-right -->
+      <g transform="rotate(18, 40, 70)">
+        <rect x="40" y="59" width="200" height="22" rx="2" fill="#2c2c2e" stroke="#555" stroke-width="1.5"/>
+        <line x1="40" y1="70" x2="240" y2="70" stroke="#fff" stroke-width="1" stroke-dasharray="12,7" opacity="0.2"/>
+      </g>
+      <!-- Common origin dot -->
+      <circle cx="42" cy="70" r="5" fill="#0a84ff" stroke="#0a84ff44" stroke-width="3"/>
+      <text x="9" y="74" font-size="9" fill="#636366" font-family="monospace">Origin</text>
+      <!-- Takeoff arrows diverging (both straight along each runway direction) -->
+      <line x1="195" y1="32" x2="220" y2="22" stroke="#ff9f0a" stroke-width="2.5" stroke-dasharray="5,3" marker-end="url(#ov-dep1)"/>
+      <line x1="195" y1="108" x2="220" y2="118" stroke="#ff9f0a" stroke-width="2.5" stroke-dasharray="5,3" marker-end="url(#ov-dep2)"/>
+      <!-- Diverging angle indicator -->
+      <path d="M 70,52 A 28,28 0 0,1 70,88" fill="none" stroke="#0a84ff" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="80" y="73" font-size="9" fill="#0a84ff">∠</text>
+      <defs>
+        <marker id="ov-dep1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#ff9f0a"/>
+        </marker>
+        <marker id="ov-dep2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#ff9f0a"/>
+        </marker>
+      </defs>
+    </svg>`
+  }
+};
+
+function setConfig(type) {
+  document.querySelectorAll('.cfg-btn').forEach(b => b.classList.remove('cfg-active'));
+  document.getElementById('cfg-btn-' + type).classList.add('cfg-active');
+  const d = cfgData[type];
+  document.getElementById('cfg-diagram').innerHTML = d.svg;
+  document.getElementById('cfg-type-name').textContent = currentLang === 'de' ? d.nameDE : d.nameEN;
+  document.getElementById('cfg-type-desc').textContent = currentLang === 'de' ? d.descDE : d.descEN;
+}
+setConfig('single');
+
+// ── Separation slider ──
+function updateSep() {
+  const v = parseInt(document.getElementById('sep-slider').value);
+  document.getElementById('sep-val').textContent = v + ' m';
+
+  // RWY1 centreline y = 41 (fixed). RWY2 offset from RWY1 top:
+  // At 400m → 30px gap between centrelines; at 1800m → 130px gap.
+  const minOffset = 30, maxOffset = 130;
+  const fraction = (v - 400) / 1400;
+  const offset = minOffset + fraction * (maxOffset - minOffset); // translateY for rwy2-group
+
+  // rwy2-group sits at y=30 internally, so centreline is at 30+11=41 within group
+  // absolute centreline y of rwy2 = 41 + offset  (rwy1 cl = 41)
+  const rwy2CL = 41 + offset;
+
+  const grp = document.getElementById('rwy2-group');
+  if (grp) grp.setAttribute('transform', `translate(0, ${offset})`);
+
+  // Dimension arrow: y1=41 (rwy1 CL), y2=rwy2CL
+  const arrow = document.getElementById('sep-arrow-line');
+  if (arrow) { arrow.setAttribute('y1', 41); arrow.setAttribute('y2', rwy2CL); }
+
+  // Dim text midpoint
+  const midY = (41 + rwy2CL) / 2 + 4;
+  const dimText = document.getElementById('sep-dim-text');
+  if (dimText) { dimText.setAttribute('y', midY); dimText.textContent = v + ' m'; }
+
+  // Mode badge: centre between the two runways
+  const badgeMidY = (41 + rwy2CL) / 2;
+  const modeBg  = document.getElementById('sep-mode-bg');
+  const modeSvg = document.getElementById('sep-mode-svg');
+  if (modeBg)  { modeBg.setAttribute('y',  badgeMidY - 13); }
+  if (modeSvg) { modeSvg.setAttribute('y', badgeMidY + 4);  }
+
+  let modeText, modeColor;
+  const mode = document.getElementById('sep-result-mode');
+  const desc = document.getElementById('sep-result-desc');
+  const bar  = document.getElementById('sep-result-bar');
+  const pct  = Math.min(100, ((v - 400) / 1400) * 100);
+
+  if (v < 760) {
+    modeText = currentLang === 'de' ? 'Einzelbahnbetrieb' : 'Single runway mode';
+    modeColor = '#ff3b30';
+    desc.textContent = currentLang === 'de' ? 'Keine simultanen An-/Abflüge möglich.' : 'No simultaneous arrivals or departures possible.';
+    bar.style.background = '#ff3b30';
+  } else if (v < 915) {
+    modeText = currentLang === 'de' ? 'Eingeschränkt unabhängig' : 'Partially independent';
+    modeColor = '#ff9f0a';
+    desc.textContent = currentLang === 'de' ? 'Unabhängige Starts (≥15°), Landung-Start (≥30°). Keine Parallellandungen.' : 'Independent dep.–dep. (≥15°), dep.–arr. (≥30°). No parallel landings.';
+    bar.style.background = '#ff9f0a';
+  } else if (v < 1035) {
+    modeText = currentLang === 'de' ? 'Abhängige Parallellandungen' : 'Dependent parallel landings';
+    modeColor = '#ff9f0a';
+    desc.textContent = currentLang === 'de' ? 'Parallellandungen mit Staffelungsabstand.' : 'Parallel landings with staggered separation.';
+    bar.style.background = '#ff9f0a';
+  } else if (v < 1525) {
+    modeText = currentLang === 'de' ? 'Unabhängig mit PRM' : 'Independent with PRM';
+    modeColor = '#30d158';
+    desc.textContent = currentLang === 'de' ? 'Voll unabhängig mit Präzisionsradar (PRM).' : 'Fully independent operations using Precision Radar Monitoring.';
+    bar.style.background = '#30d158';
+  } else {
+    modeText = currentLang === 'de' ? 'Voll unabhängig' : 'Fully independent';
+    modeColor = '#30d158';
+    desc.textContent = currentLang === 'de' ? 'Unbeschränkter unabhängiger Parallelbetrieb.' : 'Unrestricted independent parallel operations.';
+    bar.style.background = '#30d158';
+  }
+
+  if (mode)   mode.textContent = modeText;
+  if (modeSvg){ modeSvg.textContent = modeText; modeSvg.setAttribute('fill', modeColor); }
+  if (modeBg)  modeBg.setAttribute('fill', modeColor + '22');
+  bar.style.width = pct + '%';
+  bar.style.height = '6px';
+  bar.style.borderRadius = '3px';
+}
+updateSep();
+
+// ── +30/150 rule — animated ──
+let staggerAnimVal = 0;
+let staggerDir = 1;
+let staggerAnimId = null;
+let staggerAnimRunning = true;
+
+function renderStagger(s) {
+  // Clamp
+  s = Math.max(-600, Math.min(600, s));
+
+  // Update slider & label
+  const slider = document.getElementById('stagger-slider');
+  if (slider) slider.value = s;
+  document.getElementById('stagger-val').textContent = (s >= 0 ? '+' : '') + s + ' m';
+
+  // Adjustment: ±30 m per 150 m stagger
+  const adjustment = Math.round((s / 150) * 30);
+  const required = Math.max(300, 760 + adjustment);
+  document.getElementById('req-sep-value').textContent = required + ' m';
+
+  const desc = document.getElementById('req-sep-desc');
+  const reqColor = required <= 760 ? '#30d158' : (required <= 760 ? '#ff9f0a' : '#0a84ff');
+
+  if (s === 0) {
+    desc.textContent = currentLang === 'de' ? 'Kein Versatz — Standard 760 m.' : 'No stagger — standard 760 m applies.';
+  } else if (s > 0) {
+    desc.textContent = currentLang === 'de'
+      ? `+${adjustment} m Anpassung (Schwelle versetzt weg) → mind. ${required} m.`
+      : `+${adjustment} m adjustment (threshold offset away) → min. ${required} m required.`;
+  } else {
+    desc.textContent = currentLang === 'de'
+      ? `${adjustment} m Anpassung (Schwelle versetzt hin) → mind. ${required} m.`
+      : `${adjustment} m adjustment (threshold offset toward) → min. ${required} m required.`;
+  }
+
+  // ── Update SVG ──
+  // THR of RWY2 moves: centre is 250px at s=0; range ±600m maps to ±80px
+  const thrX = 250 - (s / 600) * 80;
+  const thrEl = document.getElementById('stag-thr');
+  const thrLabel = document.getElementById('stag-thr-label');
+  const dimLine = document.getElementById('stag-dim-line');
+  const dimBg   = document.getElementById('stag-dim-bg');
+  const dimText = document.getElementById('stag-dim-text');
+  const reqBg   = document.getElementById('stag-req-bg');
+  const reqText = document.getElementById('stag-req-text');
+  const dirText = document.getElementById('stag-dir-text');
+
+  if (thrEl) { thrEl.setAttribute('x1', thrX); thrEl.setAttribute('x2', thrX); }
+  if (thrLabel) { thrLabel.setAttribute('x', thrX); }
+
+  // Dimension line from thrX to 440 (fixed THR of RWY1)
+  if (dimLine) { dimLine.setAttribute('x1', thrX); }
+  const midX = (thrX + 440) / 2;
+  if (dimBg) { dimBg.setAttribute('x', midX - 42); }
+  if (dimText) {
+    dimText.setAttribute('x', midX);
+    dimText.textContent = `stagger: ${s > 0 ? '+' : ''}${s} m`;
+  }
+
+  // Required separation colour
+  const sepColor = required > 760 ? '#ff9f0a' : (required < 760 ? '#30d158' : '#0a84ff');
+  if (reqBg)   reqBg.setAttribute('fill', sepColor + '22');
+  if (reqText) {
+    reqText.setAttribute('fill', sepColor);
+    reqText.textContent = `${currentLang === 'de' ? 'Erforderlicher Abstand' : 'Required separation'}: ${required} m`;
+  }
+
+  // Direction text
+  if (dirText) {
+    if (s === 0) dirText.textContent = currentLang === 'de' ? 'Kein Versatz — Basis 760 m' : 'No stagger — base 760 m applies';
+    else if (s > 0) dirText.textContent = currentLang === 'de' ? `Schwelle versetzt weg (+${s} m) → Abstand erhöht` : `Threshold offset away (+${s} m) → separation increases`;
+    else dirText.textContent = currentLang === 'de' ? `Schwelle versetzt hin (${s} m) → Abstand verringert` : `Threshold offset toward (${s} m) → separation decreases`;
+  }
+}
+
+function updateStagger(fromSlider) {
+  if (fromSlider) {
+    staggerAnimVal = parseInt(document.getElementById('stagger-slider').value);
+    renderStagger(staggerAnimVal);
+  } else {
+    renderStagger(staggerAnimVal);
+  }
+}
+
+function stepStaggerAnim() {
+  staggerAnimVal += staggerDir * 10;
+  if (staggerAnimVal >= 600) { staggerAnimVal = 600; staggerDir = -1; }
+  if (staggerAnimVal <= -600) { staggerAnimVal = -600; staggerDir = 1; }
+  renderStagger(staggerAnimVal);
+}
+
+function toggleStaggerAnim() {
+  const btn = document.getElementById('stag-play-btn');
+  if (staggerAnimRunning) {
+    clearInterval(staggerAnimId);
+    staggerAnimRunning = false;
+    if (btn) btn.textContent = '▶ Play';
+  } else {
+    staggerAnimId = setInterval(stepStaggerAnim, 80);
+    staggerAnimRunning = true;
+    if (btn) btn.textContent = '⏸ Pause';
+  }
+}
+
+// Start animation
+staggerAnimId = setInterval(stepStaggerAnim, 80);
+renderStagger(0);
+updateStagger();
+
+// ── Length calculator ──
+function calcLength() {
+  const base  = parseFloat(document.getElementById('calc-base').value) || 0;
+  const alt   = parseFloat(document.getElementById('calc-alt').value) || 0;
+  const temp  = parseFloat(document.getElementById('calc-temp').value) || 15;
+  const slope = parseFloat(document.getElementById('calc-slope').value) || 0;
+  const altCorr  = base * (1 + 0.07 * alt / 300);
+  const tempCorr = altCorr * (1 + 0.01 * Math.max(0, temp - 15));
+  const final    = tempCorr * (1 + 0.10 * slope);
+  document.getElementById('calc-result').textContent = Math.round(final).toLocaleString() + ' m';
+}
+calcLength();
+
+// ── PAPI ──
+const papiStates = [
+  { lights: ['red','red','red','red'],   label: { en: 'RRRR — Way too low! Pull up immediately.', de: 'RRRR — Viel zu tief! Sofort steigen.' } },
+  { lights: ['red','red','red','white'], label: { en: 'RRRW — Slightly low (2.7°). Climb slightly.', de: 'RRRW — Etwas zu tief (2,7°). Leicht steigen.' } },
+  { lights: ['red','red','white','white'], label: { en: 'RRWW — On slope (3°). Perfect glidepath!', de: 'RRWW — Auf Gleitpfad (3°). Ideal!' } },
+  { lights: ['red','white','white','white'], label: { en: 'RWWW — Slightly high (3.5°). Descend slightly.', de: 'RWWW — Etwas zu hoch (3,5°). Leicht sinken.' } },
+  { lights: ['white','white','white','white'], label: { en: 'WWWW — Way too high (>3.5°). Descend significantly.', de: 'WWWW — Viel zu hoch. Stark sinken.' } },
+];
+function updatePAPI() {
+  const v = parseInt(document.getElementById('papi-slider').value);
+  const state = papiStates[v];
+  ['p1','p2','p3','p4'].forEach((id, i) => {
+    const el = document.getElementById(id);
+    el.className = 'papi-light ' + state.lights[i];
+  });
+  document.getElementById('papi-reading').innerHTML = '<strong>' + state.label[currentLang] + '</strong>';
+}
+updatePAPI();
+
+// ── Intersection observer for reveal ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.section-block').forEach(b => observer.observe(b));
+
+// ── Language translations ──
+const t = {
+  en: {
+    'hero-tag': 'Chapter 1',
+    'hero-title': 'Runway Systems',
+    'hero-sub': 'Configurations, capacities, dimensioning, orientation, airspace & lighting',
+    'back-link': '← Chapters',
+    'label-arc': 'Classification',
+    'title-arc': 'Aerodrome Reference Code',
+    'desc-arc': 'Every airport is classified according to ICAO Annex 14 using the Aerodrome Reference Code (ARC) — a two-element code that defines design requirements based on the critical aircraft the airport serves.',
+    'th-codenr': 'Code Number', 'th-reflength': 'Reference Field Length',
+    'th-codeletter': 'Code Letter', 'th-wingspan': 'Wing Span', 'th-wheelspan': 'Outer Main Gear Wheel Span',
+    'arc1': '< 800 m', 'arc2': '800 – 1 200 m', 'arc3': '1 200 – 1 800 m', 'arc4': '≥ 1 800 m',
+    'cite-arc': 'Source: Slide 4 — ICAO ANNEX 14, Vorlesung PuAFI SoSe 2026',
+    'label-criteria': 'Design Factors', 'title-criteria': 'Configuration Criteria',
+    'desc-criteria': 'Runway system configurations are determined by several interacting factors:',
+    'crit1': 'Traffic volume → Coordination threshold', 'crit2': 'Wind direction and strength',
+    'crit3': 'Aircraft mix (fleet composition)', 'crit4': 'Obstacle clearance requirements',
+    'crit5': 'Land availability', 'crit6': 'Functional / economic criteria (short taxiing distances)',
+    'crit7': 'External factors (settlements, environmental protection)',
+    'crit8': 'Integration into existing airspace structure',
+    'cite-criteria': 'Source: Slide 5 — Vorlesung PuAFI, Start-Landebahnsystem, SoSe 2026',
+    'label-config': 'Layout Types', 'title-config': 'Basic Configurations',
+    'desc-config': 'All runway system configurations are based on four fundamental types:',
+    'badge-single': 'Single', 'card-single-title': 'Single Runway',
+    'card-single-desc': 'One runway — the simplest configuration. Capacity: ~180–230k movements/year.',
+    'badge-parallel': 'Parallel', 'card-parallel-title': 'Parallel Runways',
+    'card-parallel-desc': 'Two or more parallel runways. Capacity depends on separation: close (<1500 m) or far (>1500 m).',
+    'badge-intersect': 'Intersecting', 'card-intersect-title': 'Intersecting Runways',
+    'card-intersect-desc': 'Two runways crossing at an angle. Useful for different wind directions. Capacity ~200–2600k movements/year.',
+    'badge-openv': 'Open-V', 'card-openv-title': 'Open-V Runways',
+    'card-openv-desc': 'V-shaped diverging runways — no intersection point. Converging variant: ~230–270k movements/year.',
+    'cite-config': 'Source: Slides 7, 15–16 — Horonjeff & McKelvey, 1994 / Mensen',
+    'label-ops': 'Operations', 'title-ops': 'Operating Directions',
+    'desc-ops': 'A runway can be operated in three modes:',
+    'ops-land-title': 'Landings Only', 'ops-land-desc': 'Exclusively used for arriving aircraft.',
+    'ops-takeoff-title': 'Takeoffs Only', 'ops-takeoff-desc': 'Dedicated departure runway.',
+    'ops-mixed-title': 'Mixed Operations', 'ops-mixed-desc': 'Both arrivals and departures share the runway.',
+    'cite-ops': 'Source: Slide 8 — Horonjeff & McKelvey, 1994',
+    'label-sep': 'Interactive', 'title-sep': 'Parallel Runway Separation',
+    'desc-sep': 'The minimum separation between parallel runway centrelines determines what operations are permitted.',
+    'sep-widget-title': 'Centreline Separation Explorer',
+    'sep-widget-sub': 'Source: Slide 10 — ICAO Annex 14, Section 3.1.12, 2020',
+    'sep-slider-label': 'Separation',
+    'sep-result-label': 'Operation mode',
+    'th-separation': 'Centreline Separation', 'th-permitted': 'Permitted Operations (IMC)',
+    'sep-row1': 'No simultaneous arrivals/departures — treated as single runway',
+    'sep-row2': 'Independent departures (≥15° divergence); independent dep.–arr. (≥30°); no parallel landings',
+    'sep-row3': 'Dependent parallel landings',
+    'sep-row4': 'Independent operations with Precision Radar (PRM)',
+    'sep-row5': 'Fully independent parallel operations',
+    'cite-sep': 'Source: Slides 9–10 — ICAO Annex 14, Section 3.1.12, 2020',
+    'rule-title': 'The ±30/150 m Rule',
+    'rule-sub': 'For independent dep.–arr. operations: the 760 m base is adjusted ±30 m per 150 m threshold stagger — minimum 300 m.',
+    'stagger-label': 'Threshold stagger',
+    'req-sep-label': 'Required separation',
+    'cite-rule': 'Source: Slide 12 — ICAO Annex 14, 2004',
+    'label-length': 'Dimensioning', 'title-length': 'Runway Length Calculation',
+    'desc-length': 'Minimum runway length is based on reference aircraft at MTOW, sea level, ISA conditions, no wind, 0% slope. Corrections:',
+    'corr-altitude': 'Altitude: +7% per 300 m above sea level',
+    'corr-temp': 'Temperature: +1% per 1°C above 15°C',
+    'corr-slope': 'Slope: +10% per 1% longitudinal gradient',
+    'calc-title': 'Runway Length Calculator',
+    'calc-sub': 'Source: Slides 20–21 — Vorlesung PuAFI, Start-Landebahnsystem, SoSe 2026',
+    'calc-base-label': 'BASE LENGTH (m)', 'calc-alt-label': 'ALTITUDE (m asl)',
+    'calc-temp-label': 'TEMPERATURE (°C)', 'calc-slope-label': 'SLOPE (%)',
+    'calc-result-label': 'Required runway length',
+    'label-dist': 'Key Concepts', 'title-dist': 'Declared Distances',
+    'desc-dist': 'Four key distances define runway usability and are published in the AIP:',
+    'tora-title': 'Take Off Run Available', 'tora-desc': 'The length of runway for the ground run on takeoff.',
+    'toda-title': 'Take Off Distance Available', 'toda-desc': 'TORA + Clearway. Total distance for takeoff including initial climb.',
+    'asda-title': 'Accelerate Stop Distance Available', 'asda-desc': 'TORA + Stopway. Distance to accelerate then stop in rejected takeoff.',
+    'lda-title': 'Landing Distance Available', 'lda-desc': 'Declared landing roll distance. May differ from TORA if threshold is displaced.',
+    'cite-dist': 'Source: Slide 30 — ICAO ADM Part 1',
+    'label-comp': 'Infrastructure', 'title-comp': 'Runway Components',
+    'comp-strip-badge': 'Strip', 'comp-strip-title': 'Runway Strip',
+    'comp-strip-desc': 'Rectangular area surrounding runway and stopways. Extends 60 m beyond ends (code 2–4).',
+    'comp-rsa-badge': 'RESA', 'comp-rsa-title': 'Runway End Safety Area',
+    'comp-rsa-desc': 'At each strip end. Min. 90 m long, 240 m for code 3–4.',
+    'comp-stop-badge': 'Stopway', 'comp-stop-title': 'Stopway (SWY)',
+    'comp-stop-desc': 'Prepared surface beyond runway end for rejected takeoffs. Same width as runway.',
+    'comp-cwy-badge': 'Clearway', 'comp-cwy-title': 'Clearway (CWY)',
+    'comp-cwy-desc': 'Obstacle-free area beyond runway. Max length = 50% TORA, min width 150 m.',
+    'comp-shoulder-badge': 'Shoulder', 'comp-shoulder-title': 'Shoulders & Blast Pads',
+    'comp-shoulder-desc': 'Withstand jet blast. Blast pad: 120 m for large aircraft, 60 m for smaller. Code F: 75 m.',
+    'comp-graded-badge': 'Graded', 'comp-graded-title': 'Graded Portion of Strip',
+    'comp-graded-desc': 'Compacted strip surface. Max sinkage 15 cm — must not cause structural damage.',
+    'cite-comp': 'Source: Slides 22–29 — ICAO Annex 14, ADM Part 1',
+    'label-widths': 'Dimensioning', 'title-widths': 'Runway Widths',
+    'desc-widths': 'Runway widths (full load-bearing pavement) per ARC code combination:',
+    'wth-letter': 'Code Letter', 'wth-1': 'Code 1', 'wth-2': 'Code 2', 'wth-3': 'Code 3', 'wth-4': 'Code 4',
+    'cite-widths': 'Source: Slide 19 — Mensen',
+    'label-orient': 'Orientation', 'title-orient': 'Runway Orientation & Naming',
+    'desc-orient': 'Runways are named by magnetic heading rounded to the nearest 10°, divided by 10. Opposite ends differ by 18:',
+    'naming-ex-title': 'Naming Example', 'naming-ex-desc': '"Runway 22" = 220°. Opposite: "Runway 04". Together: "Runway 04/22".',
+    'naming-parallel-title': 'Parallel Designators', 'naming-parallel-desc': 'L (Left), C (Center), R (Right) for 2–3 parallel runways.',
+    'cite-orient': 'Source: Slide 41 — Vorlesung PuAFI, SoSe 2026',
+    'label-wind': 'Usability', 'title-wind': 'Usability Factor & Crosswind Limits',
+    'desc-wind': 'Per ICAO Annex 14, the runway system must achieve a usability factor of ≥ 95% — crosswind within limits on 95% of days/year. 95% means ~18 restricted days/year — unacceptable for large airports. Solutions: multiple orientations, or higher target.',
+    'cw-reflength': 'Reference Length', 'cw-maxcomponent': 'Max. Crosswind Component',
+    'cw-row1-len': '≥ 1 500 m', 'cw-row1-val': '37 km/h (20 kt)',
+    'cw-row2-len': '1 200 – 1 499 m', 'cw-row2-val': '24 km/h (13 kt)',
+    'cw-row3-len': '< 1 200 m', 'cw-row3-val': '19 km/h (10 kt)',
+    'cite-wind': 'Source: Slide 35 — ICAO Annex 14, Section 3.1.3, 2020',
+    'desc-windrose': 'The <strong>Windrose method</strong> uses statistical wind distribution to determine optimal runway heading. Two parallel lines tangent to the max crosswind circle on the wind rose define the orientation range.',
+    'cite-windrose': 'Source: Slides 37–38 — Ashford, Wright, 1992',
+    'label-airspace': 'Airspace', 'title-airspace': 'German Airspace Structure',
+    'desc-airspace': 'German airspace follows ICAO classes. Airport CTR = Class D. Higher classes apply at altitude:',
+    'airspace-c': 'Above FL 100 — all flights require ATC clearance.',
+    'airspace-d': 'Surrounds airports. IFR separation, VFR requires clearance.',
+    'airspace-e': 'IFR separated, VFR not separated but informed.',
+    'airspace-g': 'No ATC. Pilots responsible for own separation.',
+    'cite-airspace': 'Source: Slides 44–46 — DFS (Deutsche Flugsicherung)',
+    'label-lighting': 'Lighting & Markings', 'title-lighting': 'Runway Lighting & Markings',
+    'desc-lighting': 'Runway lighting and markings guide pilots during approach, landing, and ground movement — especially in low-visibility conditions.',
+    'light-approach-badge': 'Approach', 'light-approach-title': 'Approach Lighting (ALS)',
+    'light-approach-desc': 'CALVERT or ALPA-ATA system. Crossbars at 150 m and 300 m for CAT II/III.',
+    'light-edge-badge': 'Edge', 'light-edge-title': 'Runway Edge Lights',
+    'light-edge-desc': 'White lights along edges, max 60 m spacing.',
+    'light-centerline-badge': 'Centre', 'light-centerline-title': 'Centreline Lights',
+    'light-centerline-desc': 'Required for CAT II/III. Optional CAT I high-traffic.',
+    'light-tdz-badge': 'TDZ', 'light-tdz-title': 'Touchdown Zone Lights',
+    'light-tdz-desc': 'First 900 m bilateral barrettes. CAT II/III required.',
+    'light-threshold-badge': 'Threshold', 'light-threshold-title': 'Threshold Lights',
+    'light-threshold-desc': 'Green lights across threshold, max 3 m spacing.',
+    'light-stopbar-badge': 'Stop Bar', 'light-stopbar-title': 'Stop Bar Lights',
+    'light-stopbar-desc': 'Red lights at runway holding positions. CAT II/III mandatory.',
+    'cite-lighting': 'Source: Slides 47–50 — Siemens AG / ICAO Annex 14',
+    'cat-title': 'ILS Categories (CAT)',
+    'cat1-desc': '800 m visibility, DH > 60 m (200 ft), min RVR 550 m.',
+    'cat2-desc': '400 m visibility, DH 30–60 m (100–200 ft), min RVR 300 m.',
+    'cat3a-desc': '200 m visibility, DH 15–30 m (50–100 ft), min RVR 200 m.',
+    'cat3b-desc': 'DH < 15 m (0–50 ft), RVR 75–200 m.',
+    'cat3c-desc': 'No minima — zero RVR, no DH. Not yet implemented anywhere.',
+    'cite-cat': 'Source: Slide 51 — ICAO Annex 10',
+    'papi-title': 'PAPI — Precision Approach Path Indicator',
+    'papi-sub': 'Four lights show whether the aircraft is above, on, or below the glideslope.',
+    'papi-low': 'Too low', 'papi-on': 'On slope', 'papi-high': 'Too high',
+    'cite-papi': 'Source: Slides 52–53 — Honeywell Airport Systems / Horonjeff & McKelvey, 1994',
+  },
+  de: {
+    'hero-tag': 'Kapitel 1',
+    'hero-title': 'Start-/Landebahnsystem',
+    'hero-sub': 'Konfigurationen, Kapazitäten, Dimensionierung, Ausrichtung, Luftraum & Befeuerung',
+    'back-link': '← Kapitel',
+    'label-arc': 'Klassifizierung',
+    'title-arc': 'Flugplatzbezugscode (ARC)',
+    'desc-arc': 'Jeder Flugplatz wird gemäß ICAO ANNEX 14 mit dem Aerodrome Reference Code (ARC) klassifiziert — ein zweiteiliger Code, der Designanforderungen basierend auf dem kritischen Bezugsflugzeug definiert.',
+    'th-codenr': 'Code-Zahl', 'th-reflength': 'Bezugsstartstrecke',
+    'th-codeletter': 'Code-Buchstabe', 'th-wingspan': 'Spannweite', 'th-wheelspan': 'Außenabstand Hauptfahrwerk',
+    'arc1': '< 800 m', 'arc2': '800 – 1 200 m', 'arc3': '1 200 – 1 800 m', 'arc4': '≥ 1 800 m',
+    'cite-arc': 'Quelle: Folie 4 — ICAO ANNEX 14, Vorlesung PuAFI SoSe 2026',
+    'label-criteria': 'Einflussfaktoren', 'title-criteria': 'Konfigurationskriterien',
+    'desc-criteria': 'Die Konfiguration des Start-/Landebahnsystems wird durch folgende Faktoren bestimmt:',
+    'crit1': 'Verkehrsaufkommen → Koordinationseckwert', 'crit2': 'Windrichtung und -stärke',
+    'crit3': 'Flugzeugmix', 'crit4': 'Hindernisfreiheit',
+    'crit5': 'Verfügbarkeit der Fläche', 'crit6': 'Funktionale/wirtschaftliche Kriterien (kurze Rollwege)',
+    'crit7': 'Äußere Faktoren (Besiedlung, Umweltschutz)',
+    'crit8': 'Einbindung in den vorhandenen Luftraum',
+    'cite-criteria': 'Quelle: Folie 5 — Vorlesung PuAFI, Start-Landebahnsystem, SoSe 2026',
+    'label-config': 'Grundformen', 'title-config': 'Grundkonfigurationen',
+    'desc-config': 'Alle SLBS-Konfigurationen basieren auf vier Grundformen:',
+    'badge-single': 'Einzel', 'card-single-title': 'Einbahnsystem',
+    'card-single-desc': 'Eine Bahn — einfachste Konfiguration. Kapazität: ~180–230 Tsd. Flugbewegungen/Jahr.',
+    'badge-parallel': 'Parallel', 'card-parallel-title': 'Parallelbahnsystem',
+    'card-parallel-desc': 'Zwei oder mehr parallele Bahnen. Kapazität abhängig vom Abstand: nah (<1500 m) oder weit (>1500 m).',
+    'badge-intersect': 'Kreuzend', 'card-intersect-title': 'Kreuzbahnsystem',
+    'card-intersect-desc': 'Zwei sich kreuzende Bahnen. Sinnvoll bei unterschiedlichen Windrichtungen. ~200–2600 Tsd. Bew./Jahr.',
+    'badge-openv': 'Open-V', 'card-openv-title': 'Konvergierendes Bahnsystem',
+    'card-openv-desc': 'V-förmig auseinanderlaufende Bahnen ohne Schnittpunkt. Konvergierend: ~230–270 Tsd. Bew./Jahr.',
+    'cite-config': 'Quelle: Folien 7, 15–16 — Horonjeff & McKelvey, 1994 / Mensen',
+    'label-ops': 'Betrieb', 'title-ops': 'Betriebsrichtungen',
+    'desc-ops': 'Eine Bahn kann in drei Modi betrieben werden:',
+    'ops-land-title': 'Nur Landungen', 'ops-land-desc': 'Ausschließlich für anfliegende Luftfahrzeuge.',
+    'ops-takeoff-title': 'Nur Starts', 'ops-takeoff-desc': 'Reine Startbahn in einer Richtung.',
+    'ops-mixed-title': 'Gemischter Betrieb', 'ops-mixed-desc': 'Starts und Landungen teilen sich die Bahn.',
+    'cite-ops': 'Quelle: Folie 8 — Horonjeff & McKelvey, 1994',
+    'label-sep': 'Interaktiv', 'title-sep': 'Parallelbahn-Mindestabstände',
+    'desc-sep': 'Der Mindestabstand zwischen parallelen Bahnachsen bestimmt den möglichen Betrieb.',
+    'sep-widget-title': 'Bahnabstand-Explorer',
+    'sep-widget-sub': 'Quelle: Folie 10 — ICAO Annex 14, Section 3.1.12, 2020',
+    'sep-slider-label': 'Bahnabstand',
+    'sep-result-label': 'Betriebsmodus',
+    'th-separation': 'Abstand der Bahnachsen', 'th-permitted': 'Möglicher Betrieb (IMC)',
+    'sep-row1': 'Keine simultanen An-/Abflüge — Betrieb wie auf einer Bahn',
+    'sep-row2': 'Unabh. Abflüge (≥15°); Abflug–Landung (≥30°); keine Parallellandungen',
+    'sep-row3': 'Abhängige parallele Landungen',
+    'sep-row4': 'Unabhängiger Betrieb mit Präzisionsradar (PRM)',
+    'sep-row5': 'Voll unabhängiger Parallelbetrieb',
+    'cite-sep': 'Quelle: Folien 9–10 — ICAO Annex 14, Section 3.1.12, 2020',
+    'rule-title': 'Die ±30/150 m Regel',
+    'rule-sub': 'Bei unabhängigen Starts-zu-Landungen: 760 m Basis ±30 m je 150 m Schwellenversatz — mindestens 300 m.',
+    'stagger-label': 'Schwellenversatz',
+    'req-sep-label': 'Erforderlicher Mindestabstand',
+    'cite-rule': 'Quelle: Folie 12 — ICAO Annex 14, 2004',
+    'label-length': 'Dimensionierung', 'title-length': 'Bahnlängenberechnung',
+    'desc-length': 'Mindest-S/L-Bahnlänge basiert auf dem Bezugsflugzeug bei MTOW, Meereshöhe, INA/ISA, Windstille, 0% Neigung. Korrekturen:',
+    'corr-altitude': 'Höhenkorrektur: +7% je 300 m über NN',
+    'corr-temp': 'Temperaturkorrektur: +1% je 1°C über 15°C',
+    'corr-slope': 'Neigungskorrektur: +10% je 1% Bahnlängsneigung',
+    'calc-title': 'Bahnlängenrechner',
+    'calc-sub': 'Quelle: Folien 20–21 — Vorlesung PuAFI, Start-Landebahnsystem, SoSe 2026',
+    'calc-base-label': 'BEZUGSBAHNLÄNGE (m)', 'calc-alt-label': 'HÖHE (m über NN)',
+    'calc-temp-label': 'TEMPERATUR (°C)', 'calc-slope-label': 'NEIGUNG (%)',
+    'calc-result-label': 'Erforderliche Bahnlänge',
+    'label-dist': 'Schlüsselbegriffe', 'title-dist': 'Deklarierte Distanzen',
+    'desc-dist': 'Vier Schlüsselentfernungen definieren die Nutzbarkeit und werden im AIP veröffentlicht:',
+    'tora-title': 'Take Off Run Available', 'tora-desc': 'Startlaufstrecke — verfügbare Bahnlänge für den Startlauf.',
+    'toda-title': 'Take Off Distance Available', 'toda-desc': 'TORA + Freifläche (Clearway). Gesamte Startstrecke.',
+    'asda-title': 'Accelerate Stop Distance Available', 'asda-desc': 'TORA + Stoppbahn. Startabbruchstrecke.',
+    'lda-title': 'Landing Distance Available', 'lda-desc': 'Verfügbare Landestrecke. Kann durch versetzte Schwelle von TORA abweichen.',
+    'cite-dist': 'Quelle: Folie 30 — ICAO ADM Part 1',
+    'label-comp': 'Infrastruktur', 'title-comp': 'Komponenten der S/L-Bahn',
+    'comp-strip-badge': 'Streifen', 'comp-strip-title': 'S/L-Bahnstreifen',
+    'comp-strip-desc': 'Rechteckige Fläche um die Bahn und Stoppbahnen. Erstreckt sich 60 m über Bahnenden (Code 2–4).',
+    'comp-rsa-badge': 'RESA', 'comp-rsa-title': 'S/L-Bahn-End-Sicherheitsfläche',
+    'comp-rsa-desc': 'An jedem Streifenende. Mind. 90 m lang, 240 m für Code 3–4.',
+    'comp-stop-badge': 'Stoppbahn', 'comp-stop-title': 'Stoppbahn (Stopway)',
+    'comp-stop-desc': 'Befestigte Fläche hinter dem Bahnende für Startabbrüche. Gleiche Breite wie die S/L-Bahn.',
+    'comp-cwy-badge': 'Freifläche', 'comp-cwy-title': 'Freifläche (Clearway)',
+    'comp-cwy-desc': 'Hindernisfreie Fläche hinter der Bahn. Max. Länge = 50% TORA, min. Breite 150 m.',
+    'comp-shoulder-badge': 'Schulter', 'comp-shoulder-title': 'Schultern & Blast Pads',
+    'comp-shoulder-desc': 'Müssen Abgasstrahl standhalten. 120 m für große Lfz, 60 m für kleine. Code F: 75 m.',
+    'comp-graded-badge': 'Befestigt', 'comp-graded-title': 'Befestigter Teil des Streifens',
+    'comp-graded-desc': 'Verdichteter Streifenbereich. Max. Einsinktiefe 15 cm — kein Bruch des Bugfahrwerks.',
+    'cite-comp': 'Quelle: Folien 22–29 — ICAO Annex 14, ADM Part 1',
+    'label-widths': 'Dimensionierung', 'title-widths': 'Bahnbreiten',
+    'desc-widths': 'Bahnbreiten (volle Tragfähigkeit) nach ARC-Kombination:',
+    'wth-letter': 'Code-Buchstabe', 'wth-1': 'Code-Zahl 1', 'wth-2': 'Code-Zahl 2', 'wth-3': 'Code-Zahl 3', 'wth-4': 'Code-Zahl 4',
+    'cite-widths': 'Quelle: Folie 19 — Mensen',
+    'label-orient': 'Ausrichtung', 'title-orient': 'Bahnausrichtung und -bezeichnung',
+    'desc-orient': 'S/L-Bahnen werden durch das magnetische Azimut (gerundet auf 10°, geteilt durch 10) bezeichnet. Die Bahnendpunkte unterscheiden sich um 18:',
+    'naming-ex-title': 'Bezeichnungsbeispiel', 'naming-ex-desc': '"Bahn 22" = 220° magnetisches Azimut. Gegenpunkt: "Bahn 04". Gesamt: "Bahn 04/22".',
+    'naming-parallel-title': 'Parallelbahn-Zusatz', 'naming-parallel-desc': 'L (links), C (Mitte), R (rechts) für 2–3 Parallelbahnsysteme.',
+    'cite-orient': 'Quelle: Folie 41 — Vorlesung PuAFI, SoSe 2026',
+    'label-wind': 'Nutzbarkeit', 'title-wind': 'Nutzbarkeitsfaktor & Querwindkomponenten',
+    'desc-wind': 'Gemäß ICAO Annex 14 muss das SLBS einen Nutzbarkeitsfaktor von mind. 95% gewährleisten — in 95% aller Tage eines Jahres dürfen keine Querwindeinschränkungen vorliegen. 95% entspricht ~18 Tage/Jahr Einschränkung — für große Flughäfen kritisch. Lösung: Bahnen unterschiedlicher Ausrichtung oder höherer Zielwert.',
+    'cw-reflength': 'Referenzlänge', 'cw-maxcomponent': 'Höchstzulässige Querwindkomponente',
+    'cw-row1-len': '≥ 1 500 m', 'cw-row1-val': '37 km/h (20 kt)',
+    'cw-row2-len': '1 200 – 1 499 m', 'cw-row2-val': '24 km/h (13 kt)',
+    'cw-row3-len': '< 1 200 m', 'cw-row3-val': '19 km/h (10 kt)',
+    'cite-wind': 'Quelle: Folie 35 — ICAO Annex 14, Section 3.1.3, 2020',
+    'desc-windrose': 'Die <strong>Windrose-Methode</strong> nutzt statistische Windverteilungsdaten zur Berechnung des Nutzbarkeitsfaktors. Zwei Parallelen, die den maximalen Querwindkreis tangieren, bestimmen die optimale Bahnausrichtung.',
+    'cite-windrose': 'Quelle: Folien 37–38 — Ashford, Wright, 1992',
+    'label-airspace': 'Luftraum', 'title-airspace': 'Luftraumstruktur in Deutschland',
+    'desc-airspace': 'Der deutsche Luftraum folgt den ICAO-Klassen. Kontrollzonen um Flughäfen = Klasse D:',
+    'airspace-c': 'Oberhalb FL 100 — alle Flüge benötigen ATC-Freigabe.',
+    'airspace-d': 'CTR um Flughäfen. IFR-Staffelung, VFR benötigt Freigabe.',
+    'airspace-e': 'IFR gestaffelt, VFR nicht gestaffelt aber informiert.',
+    'airspace-g': 'Kein ATC. Piloten selbst verantwortlich.',
+    'cite-airspace': 'Quelle: Folien 44–46 — DFS (Deutsche Flugsicherung)',
+    'label-lighting': 'Befeuerung & Markierungen', 'title-lighting': 'Befeuerung & Markierungen',
+    'desc-lighting': 'Befeuerung und Markierungen leiten Piloten beim Anflug, der Landung und dem Rollen — besonders bei schlechter Sicht.',
+    'light-approach-badge': 'Anflug', 'light-approach-title': 'Anflugbefeuerung (ALS)',
+    'light-approach-desc': 'CALVERT oder ALPA-ATA-System. 150-m- und 300-m-Querbalken für CAT II/III.',
+    'light-edge-badge': 'Rand', 'light-edge-title': 'Startbahnrand-Befeuerung',
+    'light-edge-desc': 'Weiße Leuchten entlang der Ränder, max. 60 m Abstand.',
+    'light-centerline-badge': 'Mitte', 'light-centerline-title': 'Startbahnmittellinien-Befeuerung',
+    'light-centerline-desc': 'Erforderlich für CAT II/III. Optional für CAT I mit hohem Verkehr.',
+    'light-tdz-badge': 'AZB', 'light-tdz-title': 'Aufsetzzonenbefeuerung',
+    'light-tdz-desc': 'Erste 900 m beidseitige Barretten. CAT II/III erforderlich.',
+    'light-threshold-badge': 'Schwelle', 'light-threshold-title': 'Schwellenbefeuerung',
+    'light-threshold-desc': 'Grüne Leuchten quer über die Schwelle, max. 3 m Abstand.',
+    'light-stopbar-badge': 'Haltebalken', 'light-stopbar-title': 'Haltebalkenbefeuerung',
+    'light-stopbar-desc': 'Rote Leuchten an Rollhaltepositionen. CAT II/III Pflicht.',
+    'cite-lighting': 'Quelle: Folien 47–50 — Siemens AG / ICAO Annex 14',
+    'cat-title': 'Allwetterflugbetriebsstufen (CAT)',
+    'cat1-desc': '800 m meteorologische Sicht, Entscheidungshöhe >60 m (200 ft), mind. 550 m RVR.',
+    'cat2-desc': '400 m Sicht, Entscheidungshöhe 30–60 m (100–200 ft), mind. 300 m RVR.',
+    'cat3a-desc': '200 m Sicht, Entscheidungshöhe 15–30 m (50–100 ft), mind. 200 m RVR.',
+    'cat3b-desc': 'Entscheidungshöhe <15 m (0–50 ft), RVR 75–200 m.',
+    'cat3c-desc': 'Keine Minima — 0 m RVR, keine DH. Aktuell noch nicht realisierbar.',
+    'cite-cat': 'Quelle: Folie 51 — ICAO Annex 10',
+    'papi-title': 'PAPI — Gleitwinkelbefeuerung',
+    'papi-sub': 'Vier Leuchten zeigen dem Piloten ob er zu hoch, auf dem Gleitpfad, oder zu tief ist.',
+    'papi-low': 'Zu tief', 'papi-on': 'Auf Gleitpfad', 'papi-high': 'Zu hoch',
+    'cite-papi': 'Quelle: Folien 52–53 — Honeywell Airport Systems / Horonjeff & McKelvey, 1994',
+  }
+};
+
+function applyLang() {
+  const toggle = document.getElementById('lang-toggle');
+  if (toggle) toggle.textContent = currentLang === 'en' ? 'DE' : 'EN';
+  const tx = t[currentLang];
+  Object.keys(tx).forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = tx[id];
+  });
+  // Re-run interactive updates to translate dynamic text
+  updateSep();
+  renderStagger(staggerAnimVal);
+  updatePAPI();
+  // Re-render active config
+  const activeBtn = document.querySelector('.cfg-btn.cfg-active');
+  if (activeBtn) {
+    const type = activeBtn.id.replace('cfg-btn-', '');
+    setConfig(type);
+  }
+}
+</script>
+</body>
+</html>
